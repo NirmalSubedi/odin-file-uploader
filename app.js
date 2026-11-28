@@ -5,6 +5,7 @@ import express_session from "express-session";
 import { body, matchedData, validationResult } from "express-validator";
 import multer from "multer";
 import fs from "node:fs/promises";
+import path from "node:path";
 import passport from "passport";
 import { Strategy as LocalsStrategy } from "passport-local";
 import {
@@ -322,7 +323,27 @@ app.route("/files/:id").get(check_auth(), async (req, res, next) => {
   res.render("file");
 });
 
-app.route("/download/:id").post(check_auth(), async (req, res) => {});
+app.route("/download/:id").post(check_auth(), async (req, res, next) => {
+  const file = await db.select_file({
+    id: req.params.id,
+    email: req.user.email,
+  });
+  if (!file) return next(new NotFoundError("File not found."));
+
+  res.download(
+    `${file.id}`,
+    `${file.name}`,
+    {
+      root: path.join(import.meta.dirname, "uploads"),
+    },
+    (error) => {
+      console.error(error);
+      if (error && !res.headersSent) {
+        next(new NotFoundError("File not found."));
+      }
+    },
+  );
+});
 
 app.use(missing_resource_response);
 
