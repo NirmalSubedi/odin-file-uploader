@@ -30,6 +30,7 @@ model folders {
 
 model files {
   id          Int     @id @default(autoincrement())
+  hash        String
   name        String
   size        Int // Unit: bytes
   upload_time Float // Unit: ms
