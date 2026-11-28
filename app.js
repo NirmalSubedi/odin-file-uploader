@@ -1,5 +1,6 @@
 import { PrismaSessionStore } from "@quixo3/prisma-session-store";
 import bcrypt from "bcrypt";
+import { v2 as cloudinary } from "cloudinary";
 import express from "express";
 import express_session from "express-session";
 import { body, matchedData, validationResult } from "express-validator";
