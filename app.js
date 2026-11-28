@@ -195,9 +195,17 @@ app.route("/folders/insert").post(check_auth(), async (req, res) => {
   const { email: user_email } = req.user;
   const { name } = req.body;
 
-  if (name?.trim()?.length > 0) await db.insert_folder({ name, user_email });
+  let folder;
+  if (name?.trim()?.length > 0)
+    folder = await db.insert_folder({ name, user_email });
 
   res.redirect("/folders");
+
+  if (folder) {
+    await fs.mkdir(
+      path.join(import.meta.dirname, "uploads", String(folder.id)),
+    );
+  }
 });
 
 app.route("/folders/:id").get(check_auth(), async (req, res, next) => {
@@ -257,6 +265,10 @@ app.route("/folders/delete/:id").post(check_auth(), async (req, res, next) => {
   try {
     const folder = await db.delete_folder({ id, user_email: req.user.email });
     res.redirect("/folders");
+    await fs.rm(path.join(import.meta.dirname, "uploads", String(folder.id)), {
+      recursive: true,
+      force: true,
+    });
   } catch (error) {
     if (
       error.message.includes(
@@ -269,25 +281,22 @@ app.route("/folders/delete/:id").post(check_auth(), async (req, res, next) => {
   }
 });
 
-const storage = multer.diskStorage({
-  destination: "./uploads",
-  filename: async (req, file, cb) => {
-    req.file_id = String(await db.select_next_file_id());
-    cb(null, req.file_id);
-  },
-});
-const upload = multer({ storage });
-
 app.route("/folders/:id/upload").post(
   check_auth(),
   async (req, res, next) => {
+    req.file_directory = path.join(
+      import.meta.dirname,
+      "uploads",
+      String(req.params.id),
+    );
+    const upload = multer({ dest: req.file_directory });
     req.upload_time_start = performance.now();
     upload.single("file")(req, res, next);
   },
   async (req, res, next) => {
     const upload_time = performance.now() - req.upload_time_start;
     const { id } = req.params;
-    const { size, originalname } = req.file;
+    const { size, originalname, filename } = req.file;
     const { email } = req.user;
 
     try {
@@ -297,10 +306,11 @@ app.route("/folders/:id/upload").post(
         size,
         folder_id: id,
         name: originalname,
+        hash: filename,
       });
       res.redirect(`/folders/${id}`);
     } catch (error) {
-      await fs.unlink(`./uploads/${req.file_id}`);
+      await fs.unlink(path.join(req.file_directory, req.filename));
       if (
         error.message.includes(
           "An operation failed because it depends on one or more records that were required but not found. No 'folders' record was found for a nested update on one-to-many relation 'foldersTousers'.",
@@ -331,10 +341,10 @@ app.route("/download/:id").post(check_auth(), async (req, res, next) => {
   if (!file) return next(new NotFoundError("File not found."));
 
   res.download(
-    `${file.id}`,
+    `${file.hash}`,
     `${file.name}`,
     {
-      root: path.join(import.meta.dirname, "uploads"),
+      root: path.join(import.meta.dirname, "uploads", String(file.folder_id)),
     },
     (error) => {
       console.error(error);
