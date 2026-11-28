@@ -322,6 +322,8 @@ app.route("/files/:id").get(check_auth(), async (req, res, next) => {
   res.render("file");
 });
 
+app.route("/download/:id").post(check_auth(), async (req, res) => {});
+
 app.use(missing_resource_response);
 
 app.use(not_found_handler);
