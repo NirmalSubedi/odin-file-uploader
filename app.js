@@ -348,9 +348,7 @@ app.route("/download/:id").post(check_auth(), async (req, res, next) => {
     },
     (error) => {
       console.error(error);
-      if (error && !res.headersSent) {
-        next(new NotFoundError("File not found."));
-      }
+      next(new NotFoundError("File not found."));
     },
   );
 });
