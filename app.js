@@ -345,7 +345,7 @@ app.route("/folders/:id/upload").post(
         size,
         folder_id: id,
         name: originalname,
-        hash: filename,
+        url: upload_response.secure_url,
       });
       res.redirect(`/folders/${id}`);
     } catch (error) {
