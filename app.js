@@ -5,7 +5,6 @@ import express from "express";
 import express_session from "express-session";
 import { body, matchedData, validationResult } from "express-validator";
 import multer, { memoryStorage } from "multer";
-import fs from "node:fs/promises";
 import path from "node:path";
 import passport from "passport";
 import { Strategy as LocalsStrategy } from "passport-local";
@@ -204,12 +203,6 @@ app.route("/folders/insert").post(check_auth(), async (req, res) => {
     folder = await db.insert_folder({ name, user_email });
 
   res.redirect("/folders");
-
-  if (folder) {
-    await fs.mkdir(
-      path.join(import.meta.dirname, "uploads", String(folder.id)),
-    );
-  }
 });
 
 app.route("/folders/:id").get(check_auth(), async (req, res, next) => {
@@ -269,10 +262,6 @@ app.route("/folders/delete/:id").post(check_auth(), async (req, res, next) => {
   try {
     const folder = await db.delete_folder({ id, user_email: req.user.email });
     res.redirect("/folders");
-    await fs.rm(path.join(import.meta.dirname, "uploads", String(folder.id)), {
-      recursive: true,
-      force: true,
-    });
   } catch (error) {
     if (
       error.message.includes(
@@ -317,11 +306,6 @@ const upload = multer({ storage: memoryStorage() });
 app.route("/folders/:id/upload").post(
   check_auth(),
   async (req, res, next) => {
-    req.file_directory = path.join(
-      import.meta.dirname,
-      "uploads",
-      String(req.params.id),
-    );
     req.upload_time_start = performance.now();
     upload.single("file")(req, res, next);
   },
