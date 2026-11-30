@@ -10,6 +10,9 @@ import path from "node:path";
 import passport from "passport";
 import { Strategy as LocalsStrategy } from "passport-local";
 import {
+  CLOUDINARY_API_KEY,
+  CLOUDINARY_API_SECRET,
+  CLOUDINARY_CLOUD_NAME,
   PORT,
   SALT_LENGTH,
   SESSION_COOKIE_MAX_AGE,
@@ -282,6 +285,12 @@ app.route("/folders/delete/:id").post(check_auth(), async (req, res, next) => {
   }
 });
 
+cloudinary.config({
+  cloud_name: CLOUDINARY_CLOUD_NAME,
+  api_key: CLOUDINARY_API_KEY,
+  api_secret: CLOUDINARY_API_SECRET,
+});
+
 const upload_to_cloudinary = (buffer, options = {}) => {
   return new Promise((resolve, reject) => {
     cloudinary.uploader
@@ -293,6 +302,8 @@ const upload_to_cloudinary = (buffer, options = {}) => {
   });
 };
 
+const upload = multer({ storage: memoryStorage() });
+
 app.route("/folders/:id/upload").post(
   check_auth(),
   async (req, res, next) => {
@@ -301,37 +312,43 @@ app.route("/folders/:id/upload").post(
       "uploads",
       String(req.params.id),
     );
-    const upload = multer({ dest: req.file_directory });
     req.upload_time_start = performance.now();
     upload.single("file")(req, res, next);
   },
   async (req, res, next) => {
-    const upload_time = performance.now() - req.upload_time_start;
-    const { id } = req.params;
-    const { size, originalname, filename } = req.file;
-    const { email } = req.user;
-
     try {
-      await db.insert_file({
-        email,
-        upload_time,
-        size,
-        folder_id: id,
-        name: originalname,
-        hash: filename,
-      });
-      res.redirect(`/folders/${id}`);
+      const result = await upload_to_cloudinary(req.file.buffer);
+      console.log(result);
     } catch (error) {
-      await fs.unlink(path.join(req.file_directory, req.filename));
-      if (
-        error.message.includes(
-          "An operation failed because it depends on one or more records that were required but not found. No 'folders' record was found for a nested update on one-to-many relation 'foldersTousers'.",
-        )
-      ) {
-        return next(new NotFoundError("Folder not found."));
-      }
-      next(error);
+      console.error(error);
     }
+
+    // const upload_time = performance.now() - req.upload_time_start;
+    // const { id } = req.params;
+    // const { size, originalname, filename } = req.file;
+    // const { email } = req.user;
+
+    // try {
+    //   await db.insert_file({
+    //     email,
+    //     upload_time,
+    //     size,
+    //     folder_id: id,
+    //     name: originalname,
+    //     hash: filename,
+    //   });
+    //   res.redirect(`/folders/${id}`);
+    // } catch (error) {
+    //   await fs.unlink(path.join(req.file_directory, req.filename));
+    //   if (
+    //     error.message.includes(
+    //       "An operation failed because it depends on one or more records that were required but not found. No 'folders' record was found for a nested update on one-to-many relation 'foldersTousers'.",
+    //     )
+    //   ) {
+    //     return next(new NotFoundError("Folder not found."));
+    //   }
+    //   next(error);
+    // }
   },
 );
 
