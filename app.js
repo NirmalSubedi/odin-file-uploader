@@ -148,7 +148,7 @@ app
     async (req, res, next) => {
       try {
         req.login(req.user, (error) => {
-          if (error) next(error);
+          if (error) return next(error);
           res.redirect("/folders");
         });
       } catch (error) {
