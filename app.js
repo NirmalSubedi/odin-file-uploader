@@ -4,7 +4,7 @@ import { v2 as cloudinary } from "cloudinary";
 import express from "express";
 import express_session from "express-session";
 import { body, matchedData, validationResult } from "express-validator";
-import multer from "multer";
+import multer, { memoryStorage } from "multer";
 import fs from "node:fs/promises";
 import path from "node:path";
 import passport from "passport";
@@ -281,6 +281,17 @@ app.route("/folders/delete/:id").post(check_auth(), async (req, res, next) => {
     next(error);
   }
 });
+
+const upload_to_cloudinary = (buffer, options = {}) => {
+  return new Promise((resolve, reject) => {
+    cloudinary.uploader
+      .upload_stream(options, (error, result) => {
+        if (error) return reject(error);
+        resolve(result);
+      })
+      .end(buffer);
+  });
+};
 
 app.route("/folders/:id/upload").post(
   check_auth(),
