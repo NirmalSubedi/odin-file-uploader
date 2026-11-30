@@ -9,12 +9,12 @@
     <%- include('partials/nav') %>
     <h1>File: <%= file.name %></h1>
     <p>Upload time: <%= (file.upload_time).toFixed(2) %>ms</p>
-    <p>Size: <% if (file.size>1e9) { %>
-      <%= Math.floor(file.size/1e9) %> GB
-      <% } else if (file.size>1e6) { %>
-      <%= Math.floor(file.size/1e6) %> MB
-      <% } else if (file.size>1e3) { %>
-      <%= Math.floor(file.size/1e3) %> KB
+    <p>Size: <% if (file.size >= 1e9) { %>
+      <%= Math.floor(file.size / 1e9) %> GB
+      <% } else if (file.size >= 1e6) { %>
+      <%= Math.floor(file.size / 1e6) %> MB
+      <% } else if (file.size >= 1e3) { %>
+      <%= Math.floor(file.size / 1e3) %> KB
       <% } else { %>
       <%= file.size %> B
       <% } %></p>
