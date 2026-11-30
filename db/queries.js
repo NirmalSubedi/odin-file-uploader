@@ -63,7 +63,7 @@ export const delete_folder = async (folder) => {
 
 export const insert_file = async (file) => {
   const folder_id = Number(file.folder_id);
-  const { name, size, upload_time, email, hash } = file;
+  const { name, size, upload_time, email, url } = file;
   const result = await prisma.users.update({
     where: { email },
     data: {
@@ -71,7 +71,7 @@ export const insert_file = async (file) => {
         update: {
           where: { id: folder_id },
           data: {
-            files: { create: { name, size, upload_time, hash } },
+            files: { create: { name, size, upload_time, url } },
           },
         },
       },
