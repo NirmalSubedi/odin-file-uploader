@@ -360,19 +360,12 @@ app.route("/download/:id").post(check_auth(), async (req, res, next) => {
   });
   if (!file) return next(new NotFoundError("File not found."));
 
-  res.download(
-    `${file.hash}`,
-    `${file.name}`,
-    {
-      root: path.join(import.meta.dirname, "uploads", String(file.folder_id)),
-    },
-    (error) => {
-      console.error(error);
-      if (error && !res.headersSent) {
-        next(new NotFoundError("File not found."));
-      }
-    },
-  );
+  res.download(file.url, file.name, { dotfiles: "allow" }, (error) => {
+    console.error(error);
+    if (error && !res.headersSent) {
+      next(new NotFoundError("File not found."));
+    }
+  });
 });
 
 app.use(missing_resource_response);
