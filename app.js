@@ -302,6 +302,16 @@ const upload_to_cloudinary = (buffer, options = {}) => {
   });
 };
 
+const destroy_from_cloudinary = async (public_id, options = {}) => {
+  const { resource_type, format } = options;
+  if (resource_type === "raw") public_id += `.${format}`;
+
+  return await cloudinary.uploader.destroy(public_id, {
+    resource_type,
+    invalidate: true,
+  });
+};
+
 const upload = multer({ storage: memoryStorage() });
 
 app.route("/folders/:id/upload").post(
