@@ -33,7 +33,6 @@ import {
 } from "./controllers/validate_controller.js";
 import { prisma } from "./db/prisma.js";
 import * as db from "./db/queries.js";
-import { BadRequestError } from "./errors/BadRequestError.js";
 import { ForbiddenError } from "./errors/ForbiddenError.js";
 import { NotFoundError } from "./errors/NotFoundError.js";
 import { UnauthorizedError } from "./errors/UnauthorizedError.js";
