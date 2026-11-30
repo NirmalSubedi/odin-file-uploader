@@ -328,7 +328,7 @@ app.route("/folders/:id/upload").post(
   async (req, res, next) => {
     const { id } = req.params;
     const { email } = req.user;
-    const { size, originalname, filename, buffer } = req.file;
+    const { size, originalname, buffer } = req.file;
     let upload_time;
     let upload_response;
 
