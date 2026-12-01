@@ -28,6 +28,7 @@ import {
   unauthorized_handler,
 } from "./controllers/error_controller.js";
 import {
+  check_file_upload,
   check_signin,
   check_signup,
 } from "./controllers/validate_controller.js";
@@ -302,7 +303,11 @@ const upload = multer({ storage: memoryStorage() });
 
 app.route("/folders/:id/upload").post(
   check_auth(),
+  check_file_upload,
   async (req, res, next) => {
+    const file = validationResult(req).isEmpty();
+    if (!file) return res.redirect(`folders/${req.params.id}`);
+
     req.upload_time_start = performance.now();
     upload.single("file")(req, res, next);
   },
