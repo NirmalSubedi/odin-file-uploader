@@ -368,6 +368,16 @@ app.route("/folders/:folder_id/upload").post(
   },
 );
 
+app
+  .route("/folders/share/:folder_id")
+  .all(check_auth())
+  .get((req, res) => {
+    res.send("get info on how long to share folder");
+  })
+  .post((req, res) => {
+    res.send("store folder to share");
+  });
+
 app.route("/files/:file_id").get(check_auth(), async (req, res, next) => {
   const file = await db.select_file({
     file_id: req.params.file_id,
