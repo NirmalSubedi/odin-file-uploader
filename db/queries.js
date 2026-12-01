@@ -25,9 +25,9 @@ export const insert_folder = async (folder) => {
 };
 
 export const select_folder = async (folder) => {
-  const id = Number(folder.id);
+  const folder_id = Number(folder.folder_id);
   const result = await prisma.folders.findFirst({
-    where: { id },
+    where: { id: folder_id },
     include: { files: true },
   });
   return result;
@@ -43,20 +43,20 @@ export const select_user_folders = async (user) => {
 };
 
 export const update_folder = async (folder) => {
-  const id = Number(folder.id);
+  const folder_id = Number(folder.folder_id);
   const { name, user_email } = folder;
   const result = await prisma.folders.update({
-    where: { id, user_email },
+    where: { id: folder_id, user_email },
     data: { name },
   });
   return result;
 };
 
 export const delete_folder = async (folder) => {
-  const id = Number(folder.id);
+  const folder_id = Number(folder.folder_id);
   const { user_email } = folder;
   const result = await prisma.folders.delete({
-    where: { id, user_email },
+    where: { id: folder_id, user_email },
   });
   return result;
 };
