@@ -37,3 +37,10 @@ model files {
   folder      folders @relation(fields: [folder_id], references: [id])
   folder_id   Int
 }
+
+model folder_shares {
+  id         String   @id @default(uuid())
+  folder     folders  @relation(fields: [folder_id], references: [id])
+  folder_id  Int
+  expires_at DateTime
+}
