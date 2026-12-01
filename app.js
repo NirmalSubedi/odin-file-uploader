@@ -5,7 +5,6 @@ import express from "express";
 import express_session from "express-session";
 import { body, matchedData, validationResult } from "express-validator";
 import multer, { memoryStorage } from "multer";
-import path from "node:path";
 import passport from "passport";
 import { Strategy as LocalsStrategy } from "passport-local";
 import {
