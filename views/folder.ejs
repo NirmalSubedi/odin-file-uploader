@@ -10,8 +10,14 @@
     <h1>Folder: <%= folder.name %></h1>
     <div>
       <a
+        href="/folders/share/<%= folder.id %>"
+      >Share folder</a> 
+      | 
+      <a
         href="/folders/update/<%= folder.id %>"
-      >Update folder</a> | <form
+      >Update folder</a> 
+      | 
+      <form
         action="/folders/delete/<%= folder.id %>"
         method="post"
         style="display:inline-block"
