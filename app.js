@@ -303,15 +303,15 @@ const upload = multer({ storage: memoryStorage() });
 
 app.route("/folders/:id/upload").post(
   check_auth(),
-  check_file_upload,
   async (req, res, next) => {
-    const file = validationResult(req).isEmpty();
-    if (!file) return res.redirect(`folders/${req.params.id}`);
-
     req.upload_time_start = performance.now();
     upload.single("file")(req, res, next);
   },
+  check_file_upload,
   async (req, res, next) => {
+    const file = validationResult(req).isEmpty();
+    if (!file) return res.redirect(`/folders/${req.params.id}`);
+
     const { id } = req.params;
     const { email } = req.user;
     const { size, originalname, buffer } = req.file;
