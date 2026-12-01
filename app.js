@@ -361,7 +361,7 @@ app.route("/folders/:folder_id/upload").post(
 
 app.route("/files/:file_id").get(check_auth(), async (req, res, next) => {
   const file = await db.select_file({
-    id: req.params.file_id,
+    file_id: req.params.file_id,
     email: req.user.email,
   });
   if (!file) return next(new NotFoundError("File not found."));
@@ -371,7 +371,7 @@ app.route("/files/:file_id").get(check_auth(), async (req, res, next) => {
 
 app.route("/download/:file_id").post(check_auth(), async (req, res, next) => {
   const file = await db.select_file({
-    id: req.params.file_id,
+    file_id: req.params.file_id,
     email: req.user.email,
   });
   if (!file) return next(new NotFoundError("File not found."));
