@@ -215,7 +215,7 @@ app.route("/folders/:id").get(check_auth(), async (req, res, next) => {
       new ForbiddenError("You do not have access to view this folder."),
     );
 
-  res.locals.folder = folder;
+  Object.assign(res.locals, { folder }, { FILE_SIZE_MAX_LIMIT });
   res.render("folder");
 });
 

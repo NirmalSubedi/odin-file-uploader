@@ -29,7 +29,7 @@
       enctype="multipart/form-data"
     >
       <div>
-        <label for="file">Upload new file:</label>
+        <label for="file">Upload new file (max <%= locals.FILE_SIZE_MAX_LIMIT %>B):</label>
         <input type="file" id="file" name="file" required>
       </div>
       <button type="submit">Upload</button>
