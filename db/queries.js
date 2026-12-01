@@ -81,7 +81,7 @@ export const insert_file = async (file) => {
 };
 
 export const select_file = async (file) => {
-  const id = Number(file.id);
+  const file_id = Number(file.file_id);
   const { email } = file;
 
   let result = await prisma.users.findFirst({
@@ -89,7 +89,7 @@ export const select_file = async (file) => {
       folders: {
         select: {
           files: {
-            where: { id },
+            where: { id: file_id },
           },
         },
       },
