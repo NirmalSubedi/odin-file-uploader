@@ -372,7 +372,7 @@ app
   .route("/folders/share/:folder_id")
   .all(check_auth())
   .get((req, res) => {
-    res.send("get info on how long to share folder");
+    res.render("folder_share");
   })
   .post((req, res) => {
     res.send("store folder to share");
