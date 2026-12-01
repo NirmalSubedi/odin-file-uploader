@@ -43,6 +43,11 @@ export const unauthorized_handler = (error, req, res, next) => {
   res.status(UNAUTHORIZED).render("http_error");
 };
 
+export const multer_handler = (error, req, res, next) => {
+  if (!(error instanceof multer.MulterError)) return next(error);
+  res.redirect(`/folders/${req.params.id}`);
+};
+
 export const forbidden_handler = (error, req, res, next) => {
   if (error.status_code !== FORBIDDEN) return next(error);
   res.locals.title = "Forbidden";

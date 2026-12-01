@@ -23,6 +23,7 @@ import {
   correct_values_for,
   forbidden_handler,
   missing_resource_response,
+  multer_handler,
   not_found_handler,
   server_error_handler,
   unauthorized_handler,
@@ -298,7 +299,7 @@ const destroy_from_cloudinary = async (upload_response) => {
   });
 };
 
-const upload = multer({ storage: memoryStorage() });
+const upload = multer({ storage: memoryStorage(), limits: { fileSize: 1e3 } });
 
 app.route("/folders/:id/upload").post(
   check_auth(),
@@ -370,6 +371,7 @@ app.use(missing_resource_response);
 
 app.use(not_found_handler);
 app.use(bad_request_handler);
+app.use(multer_handler);
 app.use(unauthorized_handler);
 app.use(forbidden_handler);
 app.use(server_error_handler);
