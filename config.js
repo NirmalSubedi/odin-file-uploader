@@ -18,7 +18,7 @@ export const PASSWORD_MIN_LOWER_CASE = 1;
 export const PASSWORD_MIN_UPPER_CASE = 1;
 export const PASSWORD_MIN_NUMBERS = 1;
 export const PASSWORD_MIN_SYMBOLS = 1;
-export const FILE_SIZE_MAX_LIMIT = 1e6;
+export const FILE_SIZE_MAX_LIMIT = 1e7; // 10 MB (unit: bytes)
 
 // Server values
 export const SALT_LENGTH = 10;
