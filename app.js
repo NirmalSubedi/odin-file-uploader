@@ -308,6 +308,7 @@ const upload = multer({
 app.route("/folders/:id/upload").post(
   check_auth(),
   async (req, res, next) => {
+    req.folder_id = req.params.id;
     req.upload_time_start = performance.now();
     upload.single("file")(req, res, next);
   },

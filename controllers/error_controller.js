@@ -1,4 +1,5 @@
 import { matchedData, validationResult } from "express-validator";
+import multer from "multer";
 import {
   BAD_REQUEST,
   FORBIDDEN,
@@ -45,7 +46,7 @@ export const unauthorized_handler = (error, req, res, next) => {
 
 export const multer_handler = (error, req, res, next) => {
   if (!(error instanceof multer.MulterError)) return next(error);
-  res.redirect(`/folders/${req.params.id}`);
+  res.redirect(`/folders/${req.folder_id}`);
 };
 
 export const forbidden_handler = (error, req, res, next) => {
