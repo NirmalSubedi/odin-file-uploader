@@ -21,6 +21,14 @@
           type="submit"
         >Delete folder</button>
       </form>
+      <% if (locals.session?.is_folder_delete_fail) { %>
+      <dialog open closedby="closerequest" class="dialog">
+        <form method="dialog">
+          <p aria-live="assertive" class="dialog_message">Folder cannot be delete since it contains files.</p>
+          <button type="submit" autofocus class="dialog_btn">Ok</button>
+        </form>
+      </dialog>
+      <% } %>
     </div>
     <br>
     <form

@@ -216,6 +216,8 @@ app.route("/folders/:folder_id").get(check_auth(), async (req, res, next) => {
 
   Object.assign(res.locals, { folder }, { FILE_SIZE_MAX_LIMIT });
   res.render("folder");
+  if (req.session?.is_folder_delete_fail)
+    delete req.session.is_folder_delete_fail;
 });
 
 app
@@ -276,6 +278,13 @@ app
         )
       ) {
         return next(new NotFoundError("Folder not found."));
+      } else if (
+        error.message.includes(
+          "Foreign key constraint violated on the constraint: `files_folder_id_fkey`",
+        )
+      ) {
+        req.session.is_folder_delete_fail = true;
+        return res.redirect(`/folders/${folder_id}`);
       }
       next(error);
     }
