@@ -371,7 +371,18 @@ app.route("/folders/:folder_id/upload").post(
 app
   .route("/folders/share/:folder_id")
   .all(check_auth())
-  .get((req, res) => {
+  .get(async (req, res, next) => {
+    const { folder_id } = req.params;
+    const folder = await db.select_folder({ folder_id });
+    if (!folder) return next(new NotFoundError("Folder not found."));
+
+    const is_folder_owner = folder.user_email === req.user.email;
+    if (!is_folder_owner)
+      return next(
+        new ForbiddenError("You do not have access to share this folder."),
+      );
+
+    res.locals.folder = folder;
     res.render("folder_share");
   })
   .post((req, res) => {
