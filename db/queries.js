@@ -42,6 +42,23 @@ export const select_user_folders = async (user) => {
   return folders;
 };
 
+export const insert_folder_to_share = async (folder) => {
+  const folder_id = Number(folder.folder_id);
+  const { user_email, expires_at } = folder;
+  const result = await prisma.users.update({
+    where: { email: user_email },
+    data: {
+      folders: {
+        update: {
+          where: { id: folder_id },
+          data: { shares: { create: { expires_at } } },
+        },
+      },
+    },
+  });
+  return result;
+};
+
 export const update_folder = async (folder) => {
   const folder_id = Number(folder.folder_id);
   const { name, user_email } = folder;
