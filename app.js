@@ -28,7 +28,6 @@ import {
   unauthorized_handler,
 } from "./controllers/error_controller.js";
 import {
-  check_file_upload,
   check_signin,
   check_signup,
 } from "./controllers/validate_controller.js";
@@ -307,10 +306,8 @@ app.route("/folders/:id/upload").post(
     req.upload_time_start = performance.now();
     upload.single("file")(req, res, next);
   },
-  check_file_upload,
   async (req, res, next) => {
-    const file = validationResult(req).isEmpty();
-    if (!file) return res.redirect(`/folders/${req.params.id}`);
+    if (!req.file) return res.redirect(`/folders/${req.params.id}`);
 
     const { id } = req.params;
     const { email } = req.user;

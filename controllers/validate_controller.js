@@ -8,7 +8,6 @@ import {
   PASSWORD_MIN_SYMBOLS,
   PASSWORD_MIN_UPPER_CASE,
 } from "../config.js";
-import { BadRequestError } from "../errors/BadRequestError.js";
 
 const empty_error = "must be filled.";
 
@@ -58,11 +57,4 @@ export const check_signup = [
 export const check_signin = [
   get_email_field_chain(),
   get_password_field_chain(),
-];
-
-export const check_file_upload = [
-  body("file").custom((_, { req }) => {
-    if (!req.file) throw new BadRequestError("No file uploaded.");
-    return true;
-  }),
 ];
