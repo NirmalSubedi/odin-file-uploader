@@ -22,10 +22,16 @@
         ><%= folder.name %></a>
         <div>
           <a
+            href="/folders/share/<%= folder.id %>"
+          >Share</a>
+          |
+          <a
             href="/folders/update/<%= folder.id %>"
             id="folder_update_<%=folder.id%>"
             aria-labelledby="folder_update_<%=folder.id%> folder_<%=folder.id%>_label"
-          >Update</a> | <form
+          >Update</a>
+          | 
+          <form
             action="/folders/delete/<%= folder.id %>"
             method="post"
             style="display:inline-block"
