@@ -205,7 +205,7 @@ app.route("/folders/insert").post(check_auth(), async (req, res) => {
 
 app.route("/folders/:folder_id").get(check_auth(), async (req, res, next) => {
   const { folder_id } = req.params;
-  const folder = await db.select_folder({ id: folder_id });
+  const folder = await db.select_folder({ folder_id });
   if (!folder) return next(new NotFoundError("Folder not found."));
 
   const is_folder_owner = folder.user_email === req.user.email;
@@ -223,7 +223,7 @@ app
   .all(check_auth())
   .get(async (req, res, next) => {
     const { folder_id } = req.params;
-    const folder = await db.select_folder({ id: folder_id });
+    const folder = await db.select_folder({ folder_id });
     if (!folder) return next(new NotFoundError("Folder not found."));
 
     const is_folder_owner = folder.user_email === req.user.email;
@@ -241,7 +241,7 @@ app
     try {
       if (name?.trim()?.length > 0) {
         await db.update_folder({
-          id: folder_id,
+          folder_id,
           name,
           user_email: req.user.email,
         });
@@ -265,7 +265,7 @@ app
     const { folder_id } = req.params;
     try {
       await db.delete_folder({
-        id: folder_id,
+        folder_id,
         user_email: req.user.email,
       });
       res.redirect("/folders");
