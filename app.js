@@ -389,6 +389,10 @@ app.route("/download/:file_id").post(check_auth(), async (req, res, next) => {
   res.send(file.url);
 });
 
+app.route("/share/:folder_share_id").get((req, res) => {
+  res.send("share folder details until x amount of time");
+});
+
 app.use(missing_resource_response);
 
 app.use(not_found_handler);
