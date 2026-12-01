@@ -21,10 +21,11 @@ model users {
 }
 
 model folders {
-  id         Int     @id @default(autoincrement())
+  id         Int             @id @default(autoincrement())
   name       String
   files      files[]
-  user       users   @relation(fields: [user_email], references: [email])
+  shares     folder_shares[]
+  user       users           @relation(fields: [user_email], references: [email])
   user_email String
 }
 
