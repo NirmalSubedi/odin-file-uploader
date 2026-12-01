@@ -1,3 +1,4 @@
+<%- include('partials/errors_hook') %>
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -8,6 +9,8 @@
   <body>
     <%- include('partials/nav') %>
     <h1>Share folder: <%= folder.name %></h1>
+    <%- include('partials/errors') %>
+    <p>Field with (*) is required.</p>
     <form action="/folders/share/<%= folder.id %>" method="post">
       <%- include('partials/input', {label:'Expiration date:', type:'date' name:'expires_at', required:true, autofocus:!page.has_error}) %>
       <button type="submit">Share</button>
