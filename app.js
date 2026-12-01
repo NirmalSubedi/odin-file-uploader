@@ -287,7 +287,7 @@ cloudinary.config({
   api_secret: CLOUDINARY_API_SECRET,
 });
 
-const upload_to_cloudinary = (buffer, options = {}) => {
+const upload_file_to_cloudinary = (buffer, options = {}) => {
   return new Promise((resolve, reject) => {
     cloudinary.uploader
       .upload_stream(options, (error, result) => {
@@ -298,7 +298,7 @@ const upload_to_cloudinary = (buffer, options = {}) => {
   });
 };
 
-const destroy_from_cloudinary = async (upload_response) => {
+const destroy_file_from_cloudinary = async (upload_response) => {
   let { resource_type, format, public_id } = upload_response;
   if (resource_type === "raw") public_id += `.${format}`;
 
@@ -330,7 +330,7 @@ app.route("/folders/:folder_id/upload").post(
     let upload_response;
 
     try {
-      upload_response = await upload_to_cloudinary(buffer, {
+      upload_response = await upload_file_to_cloudinary(buffer, {
         resource_type: "auto",
         public_id_prefix: `${folder_id}`,
       });
@@ -346,7 +346,7 @@ app.route("/folders/:folder_id/upload").post(
       });
       res.redirect(`/folders/${folder_id}`);
     } catch (error) {
-      await destroy_from_cloudinary(upload_response);
+      await destroy_file_from_cloudinary(upload_response);
       if (
         error.message.includes(
           "An operation failed because it depends on one or more records that were required but not found. No 'folders' record was found for a nested update on one-to-many relation 'foldersTousers'.",
