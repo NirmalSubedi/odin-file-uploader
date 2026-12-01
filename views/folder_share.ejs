@@ -8,5 +8,9 @@
   <body>
     <%- include('partials/nav') %>
     <h1>Share folder: <%= folder.name %></h1>
+    <form action="/folders/share/<%= folder.id %>" method="post">
+      <%- include('partials/input', {label:'Expiration date:', type:'date' name:'expires_at', required:true, autofocus:!page.has_error}) %>
+      <button type="submit">Share</button>
+    </form>
   </body>
 </html>
