@@ -203,9 +203,9 @@ app.route("/folders/insert").post(check_auth(), async (req, res) => {
   res.redirect("/folders");
 });
 
-app.route("/folders/:id").get(check_auth(), async (req, res, next) => {
-  const { id } = req.params;
-  const folder = await db.select_folder({ id });
+app.route("/folders/:folder_id").get(check_auth(), async (req, res, next) => {
+  const { folder_id } = req.params;
+  const folder = await db.select_folder({ id: folder_id });
   if (!folder) return next(new NotFoundError("Folder not found."));
 
   const is_folder_owner = folder.user_email === req.user.email;
@@ -219,11 +219,11 @@ app.route("/folders/:id").get(check_auth(), async (req, res, next) => {
 });
 
 app
-  .route("/folders/update/:id")
+  .route("/folders/update/:folder_id")
   .all(check_auth())
   .get(async (req, res, next) => {
-    const { id } = req.params;
-    const folder = await db.select_folder({ id });
+    const { folder_id } = req.params;
+    const folder = await db.select_folder({ id: folder_id });
     if (!folder) return next(new NotFoundError("Folder not found."));
 
     const is_folder_owner = folder.user_email === req.user.email;
@@ -236,11 +236,15 @@ app
     res.render("folder_update");
   })
   .post(check_auth(), async (req, res, next) => {
-    const { id } = req.params;
+    const { folder_id } = req.params;
     const { name } = req.body;
     try {
       if (name?.trim()?.length > 0) {
-        await db.update_folder({ id, name, user_email: req.user.email });
+        await db.update_folder({
+          id: folder_id,
+          name,
+          user_email: req.user.email,
+        });
       }
       res.redirect(`/folders`);
     } catch (error) {
@@ -255,22 +259,27 @@ app
     }
   });
 
-app.route("/folders/delete/:id").post(check_auth(), async (req, res, next) => {
-  const { id } = req.params;
-  try {
-    const folder = await db.delete_folder({ id, user_email: req.user.email });
-    res.redirect("/folders");
-  } catch (error) {
-    if (
-      error.message.includes(
-        "An operation failed because it depends on one or more records that were required but not found. No record was found for a delete.",
-      )
-    ) {
-      return next(new NotFoundError("Folder not found."));
+app
+  .route("/folders/delete/:folder_id")
+  .post(check_auth(), async (req, res, next) => {
+    const { folder_id } = req.params;
+    try {
+      const folder = await db.delete_folder({
+        id: folder_id,
+        user_email: req.user.email,
+      });
+      res.redirect("/folders");
+    } catch (error) {
+      if (
+        error.message.includes(
+          "An operation failed because it depends on one or more records that were required but not found. No record was found for a delete.",
+        )
+      ) {
+        return next(new NotFoundError("Folder not found."));
+      }
+      next(error);
     }
-    next(error);
-  }
-});
+  });
 
 cloudinary.config({
   cloud_name: CLOUDINARY_CLOUD_NAME,
@@ -304,17 +313,17 @@ const upload = multer({
   limits: { fileSize: FILE_SIZE_MAX_LIMIT },
 });
 
-app.route("/folders/:id/upload").post(
+app.route("/folders/:folder_id/upload").post(
   check_auth(),
   async (req, res, next) => {
-    req.folder_id = req.params.id;
+    req.folder_id = req.params.folder_id;
     req.upload_time_start = performance.now();
     upload.single("file")(req, res, next);
   },
   async (req, res, next) => {
-    if (!req.file) return res.redirect(`/folders/${req.params.id}`);
+    if (!req.file) return res.redirect(`/folders/${req.params.folder_id}`);
 
-    const { id } = req.params;
+    const { folder_id } = req.params;
     const { email } = req.user;
     const { size, originalname, buffer } = req.file;
     let upload_time;
@@ -323,7 +332,7 @@ app.route("/folders/:id/upload").post(
     try {
       upload_response = await upload_to_cloudinary(buffer, {
         resource_type: "auto",
-        public_id_prefix: `${req.params.id}`,
+        public_id_prefix: `${req.params.folder_id}`,
       });
       upload_time = performance.now() - req.upload_time_start;
 
@@ -331,11 +340,11 @@ app.route("/folders/:id/upload").post(
         email,
         upload_time,
         size,
-        folder_id: id,
+        folder_id: folder_id,
         name: originalname,
         url: upload_response.secure_url,
       });
-      res.redirect(`/folders/${id}`);
+      res.redirect(`/folders/${folder_id}`);
     } catch (error) {
       await destroy_from_cloudinary(upload_response);
       if (
