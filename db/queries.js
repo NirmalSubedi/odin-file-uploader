@@ -50,7 +50,7 @@ export const select_folder_share = async (folder_share) => {
   return result;
 };
 
-export const insert_folder_to_share = async (folder_share) => {
+export const insert_folder_share = async (folder_share) => {
   const folder_id = Number(folder_share.folder_id);
   const { user_email, expires_at } = folder_share;
   const result = await prisma.users.update({
