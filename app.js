@@ -321,9 +321,9 @@ app.route("/folders/:folder_id/upload").post(
     upload.single("file")(req, res, next);
   },
   async (req, res, next) => {
-    if (!req.file) return res.redirect(`/folders/${req.params.folder_id}`);
+    const { folder_id } = req;
+    if (!req.file) return res.redirect(`/folders/${folder_id}`);
 
-    const { folder_id } = req.params;
     const { email } = req.user;
     const { size, originalname, buffer } = req.file;
     let upload_time;
@@ -332,7 +332,7 @@ app.route("/folders/:folder_id/upload").post(
     try {
       upload_response = await upload_to_cloudinary(buffer, {
         resource_type: "auto",
-        public_id_prefix: `${req.params.folder_id}`,
+        public_id_prefix: `${folder_id}`,
       });
       upload_time = performance.now() - req.upload_time_start;
 
@@ -340,7 +340,7 @@ app.route("/folders/:folder_id/upload").post(
         email,
         upload_time,
         size,
-        folder_id: folder_id,
+        folder_id,
         name: originalname,
         url: upload_response.secure_url,
       });
