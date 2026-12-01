@@ -12,6 +12,7 @@ import {
   CLOUDINARY_API_KEY,
   CLOUDINARY_API_SECRET,
   CLOUDINARY_CLOUD_NAME,
+  FILE_SIZE_MAX_LIMIT,
   PORT,
   SALT_LENGTH,
   SESSION_COOKIE_MAX_AGE,
@@ -299,7 +300,10 @@ const destroy_from_cloudinary = async (upload_response) => {
   });
 };
 
-const upload = multer({ storage: memoryStorage(), limits: { fileSize: 1e3 } });
+const upload = multer({
+  storage: memoryStorage(),
+  limits: { fileSize: FILE_SIZE_MAX_LIMIT },
+});
 
 app.route("/folders/:id/upload").post(
   check_auth(),
