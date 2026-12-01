@@ -264,7 +264,7 @@ app
   .post(check_auth(), async (req, res, next) => {
     const { folder_id } = req.params;
     try {
-      const folder = await db.delete_folder({
+      await db.delete_folder({
         id: folder_id,
         user_email: req.user.email,
       });
