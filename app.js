@@ -134,7 +134,7 @@ app
       } catch (error) {
         if (
           error.message.includes(
-            "Unique constraint failed on the constraint: `users_email_key",
+            "Unique constraint failed on the constraint: `users_pkey`",
           )
         ) {
           error.message = "Email is already in use.";
