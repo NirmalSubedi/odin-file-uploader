@@ -42,6 +42,14 @@ export const select_user_folders = async (user) => {
   return folders;
 };
 
+export const select_folder_share = async (folder_share) => {
+  const { folder_share_id: id } = folder_share;
+  const result = await prisma.folder_shares.findFirst({
+    where: { id },
+  });
+  return result;
+};
+
 export const insert_folder_to_share = async (folder) => {
   const folder_id = Number(folder.folder_id);
   const { user_email, expires_at } = folder;
