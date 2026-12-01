@@ -2,4 +2,3 @@ node_modules
 .env*
 !.env.sample
 db/generated
-uploads
