@@ -360,12 +360,8 @@ app.route("/download/:id").post(check_auth(), async (req, res, next) => {
   });
   if (!file) return next(new NotFoundError("File not found."));
 
-  res.download(file.url, file.name, { dotfiles: "allow" }, (error) => {
-    console.error(error);
-    if (error && !res.headersSent) {
-      next(new NotFoundError("File not found."));
-    }
-  });
+  res.setHeader("content-disposition", `attachment; filename=${file.name}`);
+  res.send(file.url);
 });
 
 app.use(missing_resource_response);
