@@ -10,7 +10,7 @@
     <h1>File: <%= file.name %></h1>
     <p>Upload time: <%= (file.upload_time).toFixed(2) %>ms</p>
     <p>Size: <%- include('partials/bytes', {bytes: file.size, format: 'round'}) %></p>
-    <form action="/download/<%= file.id %>" method="post">
+    <form action="/download/<%= file.id %>" method="get">
       <button type="submit">Download file</button>
     </form>
   </body>

@@ -400,7 +400,7 @@ app.route("/files/:file_id").get(check_auth(), async (req, res, next) => {
   res.render("file");
 });
 
-app.route("/download/:file_id").post(check_auth(), async (req, res, next) => {
+app.route("/download/:file_id").get(check_auth(), async (req, res, next) => {
   const file = await db.select_file({
     file_id: req.params.file_id,
     email: req.user.email,
