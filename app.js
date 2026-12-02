@@ -249,7 +249,7 @@ app
           user_email: req.user.email,
         });
       }
-      res.redirect(`/folders`);
+      res.redirect(`/folders/${folder_id}`);
     } catch (error) {
       if (
         error.message.includes(
