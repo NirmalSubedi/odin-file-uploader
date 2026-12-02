@@ -29,6 +29,7 @@ import {
   unauthorized_handler,
 } from "./controllers/error_controller.js";
 import {
+  check_folder_share,
   check_signin,
   check_signup,
 } from "./controllers/validate_controller.js";
@@ -385,7 +386,7 @@ app
     res.locals.folder = folder;
     res.render("folder_share");
   })
-  .post((req, res) => {
+  .post(check_folder_share, correct_values_for("folder_share"), (req, res) => {
     res.send("store folder to share");
   });
 
