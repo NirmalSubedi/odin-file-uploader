@@ -8,10 +8,10 @@
   </head>
   <body>
     <%- include('partials/nav') %>
-    <h1>Sign up</h1>
-    <%- include('partials/errors') %>
-    <p>All fields with (*) are required.</p>
     <form action="/signup" method="post">
+      <h1>Sign up</h1>
+      <p>All fields with (*) are required.</p>
+      <%- include('partials/errors') %>
       <%- include('partials/input', {label:'Email', name: 'email', type:'email', autofocus: !page.has_error, required: true}) %>
       <%- include('partials/input', {label:'Password', name: 'password', type:'password', required: true}) %>
       <%- include('partials/input', {label:'Confirm password', name: 'confirm_password', type:'password', required: true}) %>

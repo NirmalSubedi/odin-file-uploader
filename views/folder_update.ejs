@@ -7,8 +7,9 @@
   </head>
   <body>
     <%- include('partials/nav') %>
-    <h1>Update folder <%= folder.name %></h1>
     <form action="/folders/update/<%= folder.id %>" method="post">
+      <h1>Update folder <%= folder.name %></h1>
+      <p>Field with (*) is required.</p>
       <%- include('partials/input', {label:'New folder name', name:'name', required: true, autofocus: true}) %>
       <button type="submit">Update folder</button>
     </form>
