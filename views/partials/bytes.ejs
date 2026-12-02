@@ -1,6 +1,4 @@
-<% if (locals.bytes >= 1e9) { %>
-<%= Math[locals.format ?? 'floor'](locals.bytes / 1e9) %> GB
-<% } else if (locals.bytes >= 1e6) { %>
+<%if (locals.bytes >= 1e6) { %>
 <%= Math[locals.format ?? 'floor'](locals.bytes / 1e6) %> MB
 <% } else if (locals.bytes >= 1e3) { %>
 <%= Math[locals.format ?? 'floor'](locals.bytes / 1e3) %> KB
