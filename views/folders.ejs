@@ -20,31 +20,6 @@
           href="/folders/<%= folder.id %>"
           aria-label="Open <%= folder.name %> folder"
         ><%= folder.name %></a>
-        <div>
-          <a
-            href="/folders/share/<%= folder.id %>"
-          >Share</a>
-          |
-          <a
-            href="/folders/update/<%= folder.id %>"
-            id="folder_update_<%=folder.id%>"
-            aria-labelledby="folder_update_<%=folder.id%> folder_<%=folder.id%>_label"
-          >Update</a>
-          | 
-          <form
-            action="/folders/delete/<%= folder.id %>"
-            method="post"
-            style="display:inline-block"
-          >
-            <button
-              id="folder_delete_<%=folder.id%>"
-              aria-labelledby="folder_delete_<%=folder.id%> folder_<%=folder.id%>_label"
-              onclick="return confirm('Are you sure you want to delete this folder and all its files?');"
-              type="submit"
-            >Delete</button>
-          </form>
-          <span aria-hidden="true" hidden id="folder_<%=folder.id%>_label"><%= folder.name %> folder</span>
-        </div>
       </li>
       <% }) %>
     </ul>
