@@ -60,5 +60,13 @@ export const check_signin = [
 ];
 
 export const check_folder_share = [
-  body("expires_at").notEmpty().withMessage(`Expiration date ${empty_error}`),
+  body("expires_at")
+    .notEmpty()
+    .withMessage(`Expiration date ${empty_error}`)
+    .isDate({ strictMode: true })
+    .withMessage(
+      "Expiration date must be formatted correctly (e.g., yyyy/mm/dd).",
+    )
+    .isAfter({ comparisonDate: new Date().toDateString() })
+    .withMessage("Expiration date must be after the current date."),
 ];
