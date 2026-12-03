@@ -63,7 +63,7 @@ export const check_folder_share = [
   body("expires_at")
     .notEmpty()
     .withMessage(`Expiration date ${empty_error}`)
-    .isDate({ strictMode: true })
+    .isDate()
     .withMessage(
       "Expiration date must be formatted correctly (e.g., yyyy/mm/dd).",
     )
