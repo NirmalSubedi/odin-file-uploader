@@ -52,7 +52,8 @@ export const select_folder_share = async (folder_share) => {
 
 export const insert_folder_share = async (folder_share) => {
   const folder_id = Number(folder_share.folder_id);
-  const { user_email, expires_at } = folder_share;
+  let { user_email, expires_at } = folder_share;
+  expires_at = `${expires_at}T00:00:00Z`;
   const result = await prisma.users.update({
     where: { email: user_email },
     data: {
