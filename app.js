@@ -375,11 +375,11 @@ app
   .all(async (req, res, next) => {
     const { folder_id } = req.params;
     const folder = await db.select_folder({ folder_id });
-    res.locals.folder = req.folder = folder;
+    res.locals.folder = folder;
     next();
   })
   .get(async (req, res, next) => {
-    const { folder } = req;
+    const { folder } = res.locals;
     if (!folder) return next(new NotFoundError("Folder not found."));
 
     const is_folder_owner = folder.user_email === req.user.email;
@@ -388,7 +388,6 @@ app
         new ForbiddenError("You do not have access to share this folder."),
       );
 
-    res.locals.folder = folder;
     res.render("folder_share");
   })
   .post(check_folder_share, correct_values_for("folder_share"), (req, res) => {
