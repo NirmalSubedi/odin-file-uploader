@@ -7,6 +7,9 @@
     id="<%= locals.name %>"
     <%if(locals.autofocus) { %>autofocus<% } %>
     <%if(locals.placeholder){ %>placeholder='<%= placeholder %>'<% } %>
+    <%if(locals.min){ %>min='<%= min %>'<% } %>
+    <%if(locals.step){ %>step='<%= step %>'<% } %>
+    <%if(locals.max){ %>max='<%= max %>'<% } %>
     <%if(locals.values?.[locals.name]){ %>value='<%= values[locals.name] %>'<% } %>
     <%if(locals.required){ %>required<% } %>
     <% if (locals?.errors?.map?.[locals.name]) { %>
