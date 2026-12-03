@@ -12,7 +12,7 @@
       <h1>Share folder: <%= folder.name %></h1>
       <p>Field with (*) is required.</p>
       <%- include('partials/errors') %>
-      <%- include('partials/input', {label:'Expiration date:', type:'date', name:'expires_at', required:true, autofocus:!page.has_error}) %>
+      <%- include('partials/input', {label:'Expiration date', type:'date', name:'expires_at', required:true, autofocus:!page.has_error}) %>
       <button type="submit">Share</button>
     </form>
   </body>
