@@ -372,9 +372,14 @@ app.route("/folders/:folder_id/upload").post(
 app
   .route("/folders/share/:folder_id")
   .all(check_auth())
-  .get(async (req, res, next) => {
+  .all(async (req, res, next) => {
     const { folder_id } = req.params;
     const folder = await db.select_folder({ folder_id });
+    res.locals.folder = req.folder = folder;
+    next();
+  })
+  .get(async (req, res, next) => {
+    const { folder } = req;
     if (!folder) return next(new NotFoundError("Folder not found."));
 
     const is_folder_owner = folder.user_email === req.user.email;
