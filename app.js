@@ -391,7 +391,25 @@ app
     res.render("folder_share");
   })
   .post(check_folder_share, correct_values_for("folder_share"), (req, res) => {
-    res.send("store folder to share");
+    const { folder_id } = req.params;
+    const { expires_at } = matchedData(req);
+    try {
+      db.insert_folder_share({
+        folder_id,
+        user_email: req.user.email,
+        expires_at,
+      });
+      res.redirect(`/folders/${folder_id}`);
+    } catch (error) {
+      if (
+        error.message.includes(
+          "An operation failed because it depends on one or more records that were required but not found. No 'folders' record was found for a nested update on one-to-many relation 'foldersTousers'.",
+        )
+      ) {
+        return next(new NotFoundError("Folder not found."));
+      }
+      next(error);
+    }
   });
 
 app.route("/files/:file_id").get(check_auth(), async (req, res, next) => {
