@@ -12,7 +12,10 @@
       <h1>Share folder: <%= folder.name %></h1>
       <p>Field with (*) is required.</p>
       <%- include('partials/errors') %>
-      <%- include('partials/input', {label:'Expiration date', type:'date', name:'expires_at', required:true, autofocus:!page.has_error}) %>
+      <% const ONE_DAY_IN_MS = 1000 * 60 * 60 * 24; %>
+      <% const now = new Date(); %>
+      <% const tomorrow = new Date(now.setTime(now.getTime() + ONE_DAY_IN_MS)).toISOString().split('T')[0]; %>
+      <%- include('partials/input', {label:'Expiration date', type:'date', name:'expires_at', required:true, autofocus:!page.has_error, min:tomorrow}) %>
       <button type="submit">Share</button>
     </form>
   </body>
