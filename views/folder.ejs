@@ -59,5 +59,16 @@
     <% } else { %>
     <p>No files have been uploaded.</p>
     <% } %>
+
+    <% if (folder.shares.length>0) { %>
+    <p>Share<%=folder.shares.length>1?'s':''%>:</p>
+    <ul>
+      <% folder.shares.forEach(share => { %>
+      <li><a href="/share/<%= share.id %>">Expires at: <time datetime="<%= share.expires_at %>"><%= share.expires_at.toLocaleString() %></time></a></li>
+      <% }) %>
+    </ul>
+    <% } else { %>
+      
+    <% } %>
   </body>
 </html>
