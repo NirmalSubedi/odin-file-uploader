@@ -88,7 +88,7 @@ app.route("/signin").get(get__signin).post(post__signin);
 app.route("/signout").get(get__signout);
 
 app.route("/folders").get(get__folders);
-app.route("/folders").post(post__folder);
+app.route("/folder").post(post__folder);
 app.route("/folders/insert").post(post__folder_insert);
 app.route("/folders/delete").post(post__folder_delete);
 app

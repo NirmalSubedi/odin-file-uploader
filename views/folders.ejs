@@ -16,7 +16,7 @@
     <ul>
       <% folders.forEach(folder => { %>
       <li>
-        <form action="/folders" method="post">
+        <form action="/folder" method="post">
           <input type="hidden" name="folder_id" value="<%= folder.id %>">
           <button type="submit"><%= folder.name %></button>
         </form>
