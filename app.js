@@ -53,7 +53,7 @@ import {
 } from "./controllers/folders_controller.js";
 import { setup_express_session } from "./controllers/global_controller.js";
 import {
-  check_folder_share,
+  check_folder_new_share,
   check_signin,
   check_signup,
 } from "./controllers/validate_controller.js";

@@ -84,7 +84,7 @@ export const check_signin = [
   get_password_field_chain(),
 ];
 
-export const check_folder_share = [
+export const check_folder_new_share = [
   body("expires_at")
     .notEmpty()
     .withMessage(`Expiration date ${empty_error}`)

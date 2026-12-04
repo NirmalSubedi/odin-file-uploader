@@ -5,7 +5,7 @@ import { ForbiddenError } from "../errors/ForbiddenError.js";
 import { NotFoundError } from "../errors/NotFoundError.js";
 import { check_auth } from "./auth_controller.js";
 import { correct_values_for } from "./error_controller.js";
-import { check_folder_share } from "./validate_controller.js";
+import { check_folder_new_share } from "./validate_controller.js";
 
 export const get__folders = [
   check_auth(),
