@@ -28,7 +28,7 @@ export const select_folder = async (folder) => {
   const folder_id = Number(folder.folder_id);
   const result = await prisma.folders.findFirst({
     where: { id: folder_id },
-    include: { files: true, shares: true },
+    include: { files: true, shares: { orderBy: { expires_at: "asc" } } },
   });
   return result;
 };
