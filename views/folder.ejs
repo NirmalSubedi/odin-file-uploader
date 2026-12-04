@@ -66,9 +66,7 @@
       <% folder.shares.forEach(share => { %>
       <li><a href="/share/<%= share.id %>">Expires at: <time datetime="<%= share.expires_at %>"><%= share.expires_at.toUTCString() %></time></a></li>
       <% }) %>
-    </ul>
-    <% } else { %>
-      
+    </ul>      
     <% } %>
     <script>
       document.querySelectorAll("time").forEach((time) => {
