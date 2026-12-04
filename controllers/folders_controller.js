@@ -33,7 +33,10 @@ export const get__folder = [
   async (req, res, next) => {
     const { folder_id } = req.params;
     const folder = await db.select_folder({ folder_id });
-    if (!folder) return next(new NotFoundError("Folder not found."));
+    if (!folder)
+      return next(
+        new NotFoundError("The folder you are looking for could not be found."),
+      );
 
     const is_folder_owner = folder.user_email === req.user.email;
     if (!is_folder_owner)
@@ -53,7 +56,12 @@ export const get__folder_update = [
   async (req, res, next) => {
     const { folder_id } = req.params;
     const folder = await db.select_folder({ folder_id });
-    if (!folder) return next(new NotFoundError("Folder not found."));
+    if (!folder)
+      return next(
+        new NotFoundError(
+          "The folder you are looking to update could not be found.",
+        ),
+      );
 
     const is_folder_owner = folder.user_email === req.user.email;
     if (!is_folder_owner)
@@ -86,7 +94,9 @@ export const post__folder_update = [
           "An operation failed because it depends on one or more records that were required but not found. No record was found for an update.",
         )
       ) {
-        return next(new NotFoundError("Folder not found."));
+        return next(
+          new NotFoundError("The folder you are updating could not be found."),
+        );
       }
       next(error);
     }
@@ -109,7 +119,9 @@ export const post__folder_delete = [
           "An operation failed because it depends on one or more records that were required but not found. No record was found for a delete.",
         )
       ) {
-        return next(new NotFoundError("Folder not found."));
+        return next(
+          new NotFoundError("The folder you are deleting could not be found."),
+        );
       } else if (
         error.message.includes(
           "Foreign key constraint violated on the constraint: `files_folder_id_fkey`",
@@ -128,7 +140,12 @@ export const get__folder_new_share = [
   async (req, res, next) => {
     const { folder_id } = req.params;
     const folder = await db.select_folder({ folder_id });
-    if (!folder) return next(new NotFoundError("Folder not found."));
+    if (!folder)
+      return next(
+        new NotFoundError(
+          "The folder you are looking to share could not be found.",
+        ),
+      );
 
     const is_folder_owner = folder.user_email === req.user.email;
     if (!is_folder_owner)
@@ -166,7 +183,9 @@ export const post__folder_new_share = [
           "An operation failed because it depends on one or more records that were required but not found. No 'folders' record was found for a nested update on one-to-many relation 'foldersTousers'.",
         )
       ) {
-        return next(new NotFoundError("Folder not found."));
+        return next(
+          new NotFoundError("The folder you are sharing could not be found."),
+        );
       }
       next(error);
     }
@@ -178,7 +197,12 @@ export const get__folder_share = [
     const { folder_share_id } = req.params;
     const folder = await db.select_folder_share({ folder_share_id });
 
-    if (!folder) return next(new NotFoundError("Folder not found."));
+    if (!folder)
+      return next(
+        new NotFoundError(
+          "The shared folder you are looking for could not be found.",
+        ),
+      );
 
     res.locals.folder = folder;
     res.locals.page.is_shared = true;
