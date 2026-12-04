@@ -119,15 +119,14 @@ const upload = multer({
   limits: { fileSize: FILE_SIZE_MAX_LIMIT },
 });
 
-app.route("/folders/:folder_id/upload").post(
+app.route("/files/upload").post(
   check_auth(),
   async (req, res, next) => {
-    req.folder_id = req.params.folder_id;
     req.upload_time_start = performance.now();
     upload.single("file")(req, res, next);
   },
   async (req, res, next) => {
-    const { folder_id } = req;
+    const { folder_id } = req.body;
     if (!req.file) return res.redirect(`/folders/${folder_id}`);
 
     const { email } = req.user;

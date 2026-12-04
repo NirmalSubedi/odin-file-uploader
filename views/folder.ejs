@@ -39,10 +39,15 @@
     </div>
     <br>
     <form
-      action="/folders/<%= folder.id %>/upload"
+      action="/files/upload"
       method="post"
       enctype="multipart/form-data"
     >
+      <input
+        type="hidden"
+        name="folder_id"
+        value="<%= folder.id %>"
+      >
       <div>
         <label for="file">Upload new file ( max<%- include('partials/bytes', {bytes:FILE_SIZE_MAX_LIMIT}) %>):</label>
         <input type="file" id="file" name="file" required>
