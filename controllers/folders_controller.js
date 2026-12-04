@@ -96,7 +96,7 @@ export const post__folder_update = [
 export const post__folder_delete = [
   check_auth(),
   async (req, res, next) => {
-    const { folder_id } = req.params;
+    const { folder_id } = req.body;
     try {
       await db.delete_folder({
         folder_id,

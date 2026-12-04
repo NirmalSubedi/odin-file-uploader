@@ -84,7 +84,7 @@ export const update_folder = async (folder) => {
 };
 
 export const delete_folder = async (folder) => {
-  const folder_id = Number(folder.folder_id);
+  const folder_id = Number(folder.folder_id ?? null);
   const { user_email } = folder;
   const result = await prisma.folders.delete({
     where: { id: folder_id, user_email },
