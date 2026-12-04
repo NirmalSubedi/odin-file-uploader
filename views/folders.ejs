@@ -16,10 +16,10 @@
     <ul>
       <% folders.forEach(folder => { %>
       <li>
-        <a
-          href="/folders/<%= folder.id %>"
-          aria-label="Open <%= folder.name %> folder"
-        ><%= folder.name %></a>
+        <form action="/folders" method="post">
+          <input type="hidden" name="folder_id" value="<%= folder.id %>">
+          <button type="submit"><%= folder.name %></button>
+        </form>
       </li>
       <% }) %>
     </ul>

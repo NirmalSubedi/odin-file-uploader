@@ -28,10 +28,10 @@ export const post__folder_insert = [
   },
 ];
 
-export const get__folder = [
+export const post__folder = [
   check_auth(),
   async (req, res, next) => {
-    const { folder_id } = req.params;
+    const { folder_id } = req.body;
     const folder = await db.select_folder({ folder_id });
     if (!folder) return next(new NotFoundError("Folder not found."));
 

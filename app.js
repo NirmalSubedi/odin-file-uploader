@@ -43,11 +43,11 @@ import {
   post__file_upload,
 } from "./controllers/files_controller.js";
 import {
-  get__folder,
   get__folder_new_share,
   get__folder_share,
   get__folder_update,
   get__folders,
+  post__folder,
   post__folder_delete,
   post__folder_insert,
   post__folder_new_share,
@@ -88,7 +88,7 @@ app.route("/signin").get(get__signin).post(post__signin);
 app.route("/signout").get(get__signout);
 
 app.route("/folders").get(get__folders);
-app.route("/folders/:folder_id").get(get__folder);
+app.route("/folders").post(post__folder);
 app.route("/folders/insert").post(post__folder_insert);
 app.route("/folders/delete").post(post__folder_delete);
 app
