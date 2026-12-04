@@ -99,3 +99,17 @@ export const get__file = [
     res.render("file");
   },
 ];
+
+export const get__file_download = [
+  check_auth(),
+  async (req, res, next) => {
+    const file = await db.select_file({
+      file_id: req.params.file_id,
+      user_email: req.user.email,
+    });
+    if (!file) return next(new NotFoundError("File not found."));
+
+    res.setHeader("content-disposition", `attachment; filename=${file.name}`);
+    res.send(file.url);
+  },
+];

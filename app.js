@@ -38,6 +38,7 @@ import {
 } from "./controllers/error_controller.js";
 import {
   get__file,
+  get__file_download,
   post__file_upload,
 } from "./controllers/files_controller.js";
 import {
@@ -138,16 +139,7 @@ app
 
 app.route("/files/:file_id").get(get__file);
 
-app.route("/download/:file_id").get(check_auth(), async (req, res, next) => {
-  const file = await db.select_file({
-    file_id: req.params.file_id,
-    user_email: req.user.email,
-  });
-  if (!file) return next(new NotFoundError("File not found."));
-
-  res.setHeader("content-disposition", `attachment; filename=${file.name}`);
-  res.send(file.url);
-});
+app.route("/download/:file_id").get(get__file_download);
 
 app.route("/download/share/:file_id").get(async (req, res, next) => {
   const file = await db.select_file({ file_id: req.params.file_id });
