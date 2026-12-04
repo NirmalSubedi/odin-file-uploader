@@ -125,7 +125,7 @@ export const select_file = async (file) => {
         },
       },
     },
-    where: { email },
+    where: { ...(email ? { email } : {}) },
   });
 
   // Unwrapping
