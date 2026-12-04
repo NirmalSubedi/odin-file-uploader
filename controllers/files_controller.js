@@ -82,7 +82,7 @@ export const post__file_upload = [
       ) {
         return next(
           new NotFoundError(
-            "Folder you are uploading into could not be found.",
+            "The folder you are uploading the file into could not be found.",
           ),
         );
       }
@@ -116,9 +116,7 @@ export const post__file_download = [
     });
     if (!file)
       return next(
-        new NotFoundError(
-          "The file you are trying to download could not be found.",
-        ),
+        new NotFoundError("The file you are downloading could not be found."),
       );
 
     res.setHeader("content-disposition", `attachment; filename=${file.name}`);
@@ -132,7 +130,7 @@ export const post__file_download_share = [
     if (!file)
       return next(
         new NotFoundError(
-          "The shared file you are trying to download could not be found.",
+          "The shared file you are downloading could not be found.",
         ),
       );
 
