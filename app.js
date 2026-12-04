@@ -18,6 +18,7 @@ import {
   SESSION_PRUNE_INTERVAL,
   SESSION_SECRET,
 } from "./config.js";
+import { check_auth } from "./controllers/auth_controller.js";
 import {
   bad_request_handler,
   correct_values_for,
@@ -40,54 +41,7 @@ import { ForbiddenError } from "./errors/ForbiddenError.js";
 import { NotFoundError } from "./errors/NotFoundError.js";
 import { UnauthorizedError } from "./errors/UnauthorizedError.js";
 
-const customFields = {
-  usernameField: "email",
-};
-
-passport.use(
-  new LocalsStrategy(customFields, async (email, password, done) => {
-    try {
-      const user = await db.select_user({ email });
-      if (!user)
-        return done(null, false, {
-          path: "email",
-          msg: "No user exists with that email.",
-        });
-
-      const match = await bcrypt.compare(password, user.password);
-      if (!match)
-        return done(null, false, {
-          path: "password",
-          msg: "Incorrect password.",
-        });
-
-      return done(null, user);
-    } catch (error) {
-      done(error);
-    }
-  }),
-);
-
-passport.serializeUser((user, done) => {
-  done(null, user);
-});
-
-passport.deserializeUser((user, done) => {
-  done(null, user);
-});
-
 const app = express();
-const check_auth = (config) => (req, res, next) => {
-  if (req.isAuthenticated()) next();
-  else if (config?.on_fail) config.on_fail(req, res, next);
-  else
-    next(
-      new UnauthorizedError(
-        `You need to sign in to ${req.method.toLowerCase()} ${req.originalUrl}.`,
-      ),
-    );
-};
-
 app.set("view engine", "ejs");
 
 app.use(setup_express_session(app));
