@@ -439,7 +439,9 @@ app.route("/share/:folder_share_id").get(async (req, res, next) => {
 
   if (!folder) return next(new NotFoundError("Folder not found."));
 
-  res.send("share folder details until x amount of time");
+  res.locals.folder = folder;
+  res.locals.page.is_shared = true;
+  res.render("folder");
 });
 
 app.use(missing_resource_response);

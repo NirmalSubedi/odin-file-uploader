@@ -8,6 +8,7 @@
   <body>
     <%- include('partials/nav') %>
     <h1>Folder: <%= folder.name %></h1>
+    <% if (!page.is_shared) { %>
     <div>
       <a
         href="/folders/share/<%= folder.id %>"
@@ -48,8 +49,9 @@
       </div>
       <button type="submit">Upload</button>
     </form>
+    <% } %>
 
-    <% if (folder.files.length>0) { %>
+    <% if (folder.files?.length > 0) { %>
     <p>File<%=folder.files.length>1?'s':''%>:</p>
     <ul>
       <% folder.files.forEach(file => { %>
@@ -60,7 +62,7 @@
     <p>No files have been uploaded.</p>
     <% } %>
 
-    <% if (folder.shares.length>0) { %>
+    <% if (folder.shares?.length > 0 && !page.is_shared) { %>
     <p>Share<%=folder.shares.length>1?'s':''%>:</p>
     <ul>
       <% folder.shares.forEach(share => { %>
