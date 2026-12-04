@@ -101,10 +101,10 @@ app
   .post(post__folder_new_share);
 app.route("/folders/share/:folder_share_id").get(get__folder_share);
 
-app.route("/file/:file_id").get(get__file);
-app.route("/file/upload").post(post__file_upload);
-app.route("/file/download").post(post__file_download);
-app.route("/file/download/share").post(post__file_download_share);
+app.route("/files/:file_id").get(get__file);
+app.route("/files/upload").post(post__file_upload);
+app.route("/files/download").post(post__file_download);
+app.route("/files/download/share").post(post__file_download_share);
 
 app.use(missing_resource_response);
 

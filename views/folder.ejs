@@ -40,7 +40,7 @@
     </div>
     <br>
     <form
-      action="/file/upload"
+      action="/files/upload"
       method="post"
       enctype="multipart/form-data"
     >
@@ -64,7 +64,7 @@
       <% folder.files.forEach(file => { %>
       <li>
         <%= file.name %> | <%- include('partials/bytes', {bytes:file.size}) %>
-        <form action="/file/download/share" method="post">
+        <form action="/files/download/share" method="post">
           <input type="hidden" name="file_id" value="<%= file.id %>">
           <button type="submit">Download file</button>
         </form>
@@ -75,7 +75,7 @@
     <ul>
       <% folder.files.forEach(file => { %>
       <li>
-        <a href="/file/<%= file.id %>"><%= file.name %></a>
+        <a href="/files/<%= file.id %>"><%= file.name %></a>
       </li>
       <% }) %>
     </ul>
