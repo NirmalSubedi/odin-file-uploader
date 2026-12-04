@@ -433,6 +433,14 @@ app.route("/download/:file_id").get(check_auth(), async (req, res, next) => {
   res.send(file.url);
 });
 
+app.route("/share/download/:file_id").get(async (req, res, next) => {
+  const file = await db.select_file({ file_id: req.params.file_id });
+  if (!file) return next(new NotFoundError("File not found."));
+
+  res.setHeader("content-disposition", `attachment; filename=${file.name}`);
+  res.send(file.url);
+});
+
 app.route("/share/:folder_share_id").get(async (req, res, next) => {
   const { folder_share_id } = req.params;
   const folder = await db.select_folder_share({ folder_share_id });
