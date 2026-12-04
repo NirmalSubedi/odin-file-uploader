@@ -16,7 +16,7 @@
       <% const now = new Date(); %>
       <% const tomorrow = new Date(now.setTime(now.getTime() + ONE_DAY_IN_MS)).toISOString().split('T')[0]; %>
       <%- include('partials/input', {label:'Expiration date', type:'date', name:'expires_at', required:true, autofocus:!page.has_error, min:tomorrow}) %>
-      <button type="submit">Share</button>
+      <button type="submit">Share folder</button>
     </form>
   </body>
 </html>

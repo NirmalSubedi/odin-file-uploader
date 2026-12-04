@@ -53,7 +53,7 @@
         <label for="file">Upload new file ( max<%- include('partials/bytes', {bytes:FILE_SIZE_MAX_LIMIT}) %>):</label>
         <input type="file" id="file" name="file" required>
       </div>
-      <button type="submit">Upload</button>
+      <button type="submit">Upload file</button>
     </form>
     <% } %>
 
@@ -85,7 +85,7 @@
     <% } %>
 
     <% if (folder.shares?.length > 0 && !page.is_shared) { %>
-    <p>Share<%=folder.shares.length>1?'s':''%>:</p>
+    <p>Folder share<%=folder.shares.length>1?'s':''%>:</p>
     <ul>
       <% folder.shares.forEach(share => { %>
       <li><a href="/folders/share/<%= share.id %>">Expires at: <time datetime="<%= share.expires_at %>"><%= share.expires_at.toUTCString() %></time></a></li>
