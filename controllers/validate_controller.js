@@ -8,6 +8,7 @@ import {
   PASSWORD_MIN_NUMBERS,
   PASSWORD_MIN_SYMBOLS,
   PASSWORD_MIN_UPPER_CASE,
+  SALT_LENGTH,
 } from "../config.js";
 import * as db from "../db/queries.js";
 
