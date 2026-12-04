@@ -91,7 +91,7 @@ export const post__file = [
   check_auth(),
   async (req, res, next) => {
     const file = await db.select_file({
-      file_id: req.body?.file_id,
+      file_id: req.body.file_id,
       user_email: req.user.email,
     });
     if (!file) return next(new NotFoundError("File not found."));
@@ -100,11 +100,11 @@ export const post__file = [
   },
 ];
 
-export const get__file_download = [
+export const post__file_download = [
   check_auth(),
   async (req, res, next) => {
     const file = await db.select_file({
-      file_id: req.params.file_id,
+      file_id: req.body.file_id,
       user_email: req.user.email,
     });
     if (!file) return next(new NotFoundError("File not found."));
