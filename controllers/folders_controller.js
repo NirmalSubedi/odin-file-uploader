@@ -137,7 +137,7 @@ export const get__folder_new_share = [
       );
 
     res.locals.folder = folder;
-    res.render("folder_share");
+    res.render("folder_new_share");
   },
 ];
 
@@ -149,7 +149,7 @@ export const post__folder_new_share = [
     next();
   },
   check_folder_new_share,
-  correct_values_for("folder_share"),
+  correct_values_for("folder_new_share"),
   (req, res) => {
     const { folder_id } = req.params;
     const { expires_at } = matchedData(req);
