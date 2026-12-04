@@ -143,7 +143,12 @@ export const get__folder_new_share = [
 
 export const post__folder_new_share = [
   check_auth(),
-  check_folder_share,
+  async (req, res, next) => {
+    const { folder_id } = req.params;
+    res.locals.folder = await db.select_folder({ folder_id });
+    next();
+  },
+  check_folder_new_share,
   correct_values_for("folder_share"),
   (req, res) => {
     const { folder_id } = req.params;
