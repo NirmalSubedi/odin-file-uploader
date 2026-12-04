@@ -64,11 +64,16 @@
     <p>Share<%=folder.shares.length>1?'s':''%>:</p>
     <ul>
       <% folder.shares.forEach(share => { %>
-      <li><a href="/share/<%= share.id %>">Expires at: <time datetime="<%= share.expires_at %>"><%= share.expires_at.toLocaleString() %></time></a></li>
+      <li><a href="/share/<%= share.id %>">Expires at: <time datetime="<%= share.expires_at %>"><%= share.expires_at.toUTCString() %></time></a></li>
       <% }) %>
     </ul>
     <% } else { %>
       
     <% } %>
+    <script>
+      document.querySelectorAll("time").forEach((time) => {
+        time.textContent = new Date(time.dateTime).toLocaleString();
+      });
+    </script>
   </body>
 </html>
