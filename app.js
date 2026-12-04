@@ -415,7 +415,7 @@ app
 app.route("/files/:file_id").get(check_auth(), async (req, res, next) => {
   const file = await db.select_file({
     file_id: req.params.file_id,
-    email: req.user.email,
+    user_email: req.user.email,
   });
   if (!file) return next(new NotFoundError("File not found."));
   res.locals.file = file;
@@ -425,7 +425,7 @@ app.route("/files/:file_id").get(check_auth(), async (req, res, next) => {
 app.route("/download/:file_id").get(check_auth(), async (req, res, next) => {
   const file = await db.select_file({
     file_id: req.params.file_id,
-    email: req.user.email,
+    user_email: req.user.email,
   });
   if (!file) return next(new NotFoundError("File not found."));
 

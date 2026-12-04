@@ -113,7 +113,7 @@ export const insert_file = async (file) => {
 
 export const select_file = async (file) => {
   const file_id = Number(file.file_id);
-  const { email } = file;
+  const { user_email: email } = file;
 
   let result = await prisma.users.findFirst({
     select: {
