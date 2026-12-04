@@ -103,8 +103,8 @@ app.route("/folders/share/:folder_share_id").get(get__folder_share);
 
 app.route("/file/upload").post(post__file_upload);
 app.route("/file/:file_id").get(get__file);
-app.route("/download/:file_id").get(get__file_download);
-app.route("/download/share/:file_id").get(get__file_download_share);
+app.route("/file/download/:file_id").get(get__file_download);
+app.route("/file/download/share/:file_id").get(get__file_download_share);
 
 app.use(missing_resource_response);
 

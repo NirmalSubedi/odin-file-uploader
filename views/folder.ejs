@@ -63,7 +63,7 @@
       <% folder.files.forEach(file => { %>
       <li>
         <%= file.name %> | <%- include('partials/bytes', {bytes:file.size}) %>
-        <form action="/download/share/<%= file.id %>" method="get">
+        <form action="/file/download/share/<%= file.id %>" method="get">
           <button type="submit">Download file</button>
         </form>
       </li>
