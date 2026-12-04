@@ -36,6 +36,14 @@ import {
   server_error_handler,
   unauthorized_handler,
 } from "./controllers/error_controller.js";
+import {
+  get__folder,
+  get__folder_update,
+  get__folders,
+  post__folder_delete,
+  post__folder_insert,
+  post__folder_update,
+} from "./controllers/folders_controller.js";
 import { setup_express_session } from "./controllers/global_controller.js";
 import {
   check_folder_share,
@@ -70,107 +78,14 @@ app.route("/signup").get(get__signup).post(post__signup);
 app.route("/signin").get(get__signin).post(post__signin);
 app.route("/signout").get(get__signout);
 
-app.route("/folders").get(check_auth(), async (req, res) => {
-  const { email } = req.user;
-  res.locals.folders = await db.select_user_folders({ email });
-  res.render("folders");
-});
-
-app.route("/folders/insert").post(check_auth(), async (req, res) => {
-  const { email: user_email } = req.user;
-  const { name } = req.body;
-
-  if (name?.trim()?.length > 0) await db.insert_folder({ name, user_email });
-
-  res.redirect("/folders");
-});
-
-app.route("/folders/:folder_id").get(check_auth(), async (req, res, next) => {
-  const { folder_id } = req.params;
-  const folder = await db.select_folder({ folder_id });
-  if (!folder) return next(new NotFoundError("Folder not found."));
-
-  const is_folder_owner = folder.user_email === req.user.email;
-  if (!is_folder_owner)
-    return next(
-      new ForbiddenError("You do not have access to view this folder."),
-    );
-
-  Object.assign(res.locals, { folder }, { FILE_SIZE_MAX_LIMIT });
-  res.render("folder");
-  if (req.session?.is_folder_delete_fail)
-    delete req.session.is_folder_delete_fail;
-});
-
+app.route("/folders").get(get__folders);
+app.route("/folders/insert").post(post__folder_insert);
+app.route("/folders/:folder_id").get(get__folder);
+app.route("/folders/delete/:folder_id").post(post__folder_delete);
 app
   .route("/folders/update/:folder_id")
-  .all(check_auth())
-  .get(async (req, res, next) => {
-    const { folder_id } = req.params;
-    const folder = await db.select_folder({ folder_id });
-    if (!folder) return next(new NotFoundError("Folder not found."));
-
-    const is_folder_owner = folder.user_email === req.user.email;
-    if (!is_folder_owner)
-      return next(
-        new ForbiddenError("You do not have access to update this folder."),
-      );
-
-    res.locals.folder = folder;
-    res.render("folder_update");
-  })
-  .post(check_auth(), async (req, res, next) => {
-    const { folder_id } = req.params;
-    const { name } = req.body;
-    try {
-      if (name?.trim()?.length > 0) {
-        await db.update_folder({
-          folder_id,
-          name,
-          user_email: req.user.email,
-        });
-      }
-      res.redirect(`/folders/${folder_id}`);
-    } catch (error) {
-      if (
-        error.message.includes(
-          "An operation failed because it depends on one or more records that were required but not found. No record was found for an update.",
-        )
-      ) {
-        return next(new NotFoundError("Folder not found."));
-      }
-      next(error);
-    }
-  });
-
-app
-  .route("/folders/delete/:folder_id")
-  .post(check_auth(), async (req, res, next) => {
-    const { folder_id } = req.params;
-    try {
-      await db.delete_folder({
-        folder_id,
-        user_email: req.user.email,
-      });
-      res.redirect("/folders");
-    } catch (error) {
-      if (
-        error.message.includes(
-          "An operation failed because it depends on one or more records that were required but not found. No record was found for a delete.",
-        )
-      ) {
-        return next(new NotFoundError("Folder not found."));
-      } else if (
-        error.message.includes(
-          "Foreign key constraint violated on the constraint: `files_folder_id_fkey`",
-        )
-      ) {
-        req.session.is_folder_delete_fail = true;
-        return res.redirect(`/folders/${folder_id}`);
-      }
-      next(error);
-    }
-  });
+  .get(get__folder_update)
+  .post(post__folder_update);
 
 cloudinary.config({
   cloud_name: CLOUDINARY_CLOUD_NAME,
