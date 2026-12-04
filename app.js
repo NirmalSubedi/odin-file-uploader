@@ -54,6 +54,7 @@ import {
   post__folder_update,
 } from "./controllers/folders_controller.js";
 import { express_session_setup } from "./controllers/global_controller.js";
+import { get__index } from "./controllers/index_controller.js";
 import {
   check_folder_new_share,
   check_signin,
@@ -79,9 +80,7 @@ app.use((req, res, next) => {
   next();
 });
 
-app.route("/").get((req, res) => {
-  res.render("home");
-});
+app.route("/").get(get__index);
 
 app.route("/signup").get(get__signup).post(post__signup);
 app.route("/signin").get(get__signin).post(post__signin);
