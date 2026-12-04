@@ -60,7 +60,7 @@ export const check_signup = [
 export const check_signup_email_collision = body("email").custom(
   async (_, { req }) => {
     const errors = validationResult(req);
-    if (!errors.isEmpty()) return true;
+    if (!errors.isEmpty()) return true; // Skip since below will fail anyway and save time by avoiding db query
     try {
       const new_user = matchedData(req);
       new_user.password = await bcrypt.hash(new_user.password, SALT_LENGTH);
