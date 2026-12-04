@@ -113,3 +113,13 @@ export const get__file_download = [
     res.send(file.url);
   },
 ];
+
+export const get__file_download_share = [
+  async (req, res, next) => {
+    const file = await db.select_file({ file_id: req.params.file_id });
+    if (!file) return next(new NotFoundError("File not found."));
+
+    res.setHeader("content-disposition", `attachment; filename=${file.name}`);
+    res.send(file.url);
+  },
+];

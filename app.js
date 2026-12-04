@@ -39,6 +39,7 @@ import {
 import {
   get__file,
   get__file_download,
+  get__file_download_share,
   post__file_upload,
 } from "./controllers/files_controller.js";
 import {
@@ -98,22 +99,12 @@ app
   .route("/folders/new/share/:folder_id")
   .get(get__folder_new_share)
   .post(post__folder_new_share);
+app.route("/folders/share/:folder_share_id").get(get__folder_share);
 
 app.route("/file/upload").post(post__file_upload);
-
 app.route("/file/:file_id").get(get__file);
-
 app.route("/download/:file_id").get(get__file_download);
-
-app.route("/download/share/:file_id").get(async (req, res, next) => {
-  const file = await db.select_file({ file_id: req.params.file_id });
-  if (!file) return next(new NotFoundError("File not found."));
-
-  res.setHeader("content-disposition", `attachment; filename=${file.name}`);
-  res.send(file.url);
-});
-
-app.route("/folders/share/:folder_share_id").get(get__folder_share);
+app.route("/download/share/:file_id").get(get__file_download_share);
 
 app.use(missing_resource_response);
 
