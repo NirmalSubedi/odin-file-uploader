@@ -114,9 +114,9 @@ export const post__file_download = [
   },
 ];
 
-export const get__file_download_share = [
+export const post__file_download_share = [
   async (req, res, next) => {
-    const file = await db.select_file({ file_id: req.params.file_id });
+    const file = await db.select_file({ file_id: req.body.file_id });
     if (!file) return next(new NotFoundError("File not found."));
 
     res.setHeader("content-disposition", `attachment; filename=${file.name}`);
