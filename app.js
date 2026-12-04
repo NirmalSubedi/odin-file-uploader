@@ -92,7 +92,7 @@ app
   .get(get__folder_update)
   .post(post__folder_update);
 
-app.route("/files/upload").post(post__file_upload);
+app.route("/file/upload").post(post__file_upload);
 
 app
   .route("/folders/share/:folder_id")
@@ -137,7 +137,7 @@ app
     }
   });
 
-app.route("/files/:file_id").get(get__file);
+app.route("/file/:file_id").get(get__file);
 
 app.route("/download/:file_id").get(get__file_download);
 

@@ -39,7 +39,7 @@
     </div>
     <br>
     <form
-      action="/files/upload"
+      action="/file/upload"
       method="post"
       enctype="multipart/form-data"
     >
@@ -72,7 +72,7 @@
     <% } else { %>
     <ul>
       <% folder.files.forEach(file => { %>
-      <li><a href="/files/<%= file.id %>"><%= file.name %></a></li>
+      <li><a href="/file/<%= file.id %>"><%= file.name %></a></li>
       <% }) %>
     </ul>
     <% } %>
