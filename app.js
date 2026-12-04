@@ -45,9 +45,11 @@ import {
   get__folder,
   get__folder_update,
   get__folders,
+  get__new_folder_share,
   post__folder_delete,
   post__folder_insert,
   post__folder_update,
+  post__new_folder_share,
 } from "./controllers/folders_controller.js";
 import { setup_express_session } from "./controllers/global_controller.js";
 import {
@@ -96,46 +98,8 @@ app.route("/file/upload").post(post__file_upload);
 
 app
   .route("/folders/share/:folder_id")
-  .all(check_auth())
-  .all(async (req, res, next) => {
-    const { folder_id } = req.params;
-    const folder = await db.select_folder({ folder_id });
-    res.locals.folder = folder;
-    next();
-  })
-  .get(async (req, res, next) => {
-    const { folder } = res.locals;
-    if (!folder) return next(new NotFoundError("Folder not found."));
-
-    const is_folder_owner = folder.user_email === req.user.email;
-    if (!is_folder_owner)
-      return next(
-        new ForbiddenError("You do not have access to share this folder."),
-      );
-
-    res.render("folder_share");
-  })
-  .post(check_folder_share, correct_values_for("folder_share"), (req, res) => {
-    const { folder_id } = req.params;
-    const { expires_at } = matchedData(req);
-    try {
-      db.insert_folder_share({
-        folder_id,
-        user_email: req.user.email,
-        expires_at,
-      });
-      res.redirect(`/folders/${folder_id}`);
-    } catch (error) {
-      if (
-        error.message.includes(
-          "An operation failed because it depends on one or more records that were required but not found. No 'folders' record was found for a nested update on one-to-many relation 'foldersTousers'.",
-        )
-      ) {
-        return next(new NotFoundError("Folder not found."));
-      }
-      next(error);
-    }
-  });
+  .get(get__new_folder_share)
+  .post(post__new_folder_share);
 
 app.route("/file/:file_id").get(get__file);
 
