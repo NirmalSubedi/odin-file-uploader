@@ -112,7 +112,7 @@ export const insert_file = async (file) => {
 };
 
 export const select_file = async (file) => {
-  const file_id = Number(file.file_id);
+  const file_id = Number(file.file_id ?? null); // Number(null) gets coerced into 0, this done to avoid prisma error when passing in id as undefined, since it is coerced to NaN and raises the error: 'Argument `id` is missing.'
   const { user_email: email } = file;
 
   let result = await prisma.users.findFirst({
