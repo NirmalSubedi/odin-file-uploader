@@ -433,7 +433,7 @@ app.route("/download/:file_id").get(check_auth(), async (req, res, next) => {
   res.send(file.url);
 });
 
-app.route("/share/download/:file_id").get(async (req, res, next) => {
+app.route("/download/share/:file_id").get(async (req, res, next) => {
   const file = await db.select_file({ file_id: req.params.file_id });
   if (!file) return next(new NotFoundError("File not found."));
 
