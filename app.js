@@ -53,7 +53,7 @@ import {
   post__folder_new_share,
   post__folder_update,
 } from "./controllers/folders_controller.js";
-import { setup_express_session } from "./controllers/global_controller.js";
+import { express_session_setup } from "./controllers/global_controller.js";
 import {
   check_folder_new_share,
   check_signin,
@@ -68,7 +68,7 @@ import { UnauthorizedError } from "./errors/UnauthorizedError.js";
 const app = express();
 app.set("view engine", "ejs");
 
-app.use(setup_express_session(app));
+app.use(express_session_setup(app));
 app.use(passport.session());
 app.use(express.urlencoded({ extended: true }));
 

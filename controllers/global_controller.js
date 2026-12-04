@@ -22,7 +22,7 @@ const session_options = {
   }),
 };
 
-export const setup_express_session = (app) => {
+export const express_session_setup = (app) => {
   if (NODE_ENV === "production") {
     session_options.cookie.secure = true;
     app.set("trust proxy", 1);
