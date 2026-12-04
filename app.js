@@ -37,17 +37,17 @@ import {
   unauthorized_handler,
 } from "./controllers/error_controller.js";
 import {
-  post__file,
+  get__file,
   post__file_download,
   post__file_download_share,
   post__file_upload,
 } from "./controllers/files_controller.js";
 import {
+  get__folder,
   get__folder_new_share,
   get__folder_share,
   get__folder_update,
   get__folders,
-  post__folder,
   post__folder_delete,
   post__folder_insert,
   post__folder_new_share,
@@ -88,7 +88,7 @@ app.route("/signin").get(get__signin).post(post__signin);
 app.route("/signout").get(get__signout);
 
 app.route("/folders").get(get__folders);
-app.route("/folder").post(post__folder);
+app.route("/folders/:folder_id").get(get__folder);
 app.route("/folders/insert").post(post__folder_insert);
 app.route("/folders/delete").post(post__folder_delete);
 app
@@ -101,7 +101,7 @@ app
   .post(post__folder_new_share);
 app.route("/folders/share/:folder_share_id").get(get__folder_share);
 
-app.route("/file").post(post__file);
+app.route("/file/:file_id").get(get__file);
 app.route("/file/upload").post(post__file_upload);
 app.route("/file/download").post(post__file_download);
 app.route("/file/download/share").post(post__file_download_share);
