@@ -87,11 +87,11 @@ export const post__file_upload = [
   },
 ];
 
-export const get__file = [
+export const post__file = [
   check_auth(),
   async (req, res, next) => {
     const file = await db.select_file({
-      file_id: req.params.file_id,
+      file_id: req.body?.file_id ?? null, // Number(null) gets coerced into 0 inside the function call to avoid dealing with prisma error tantrum behavior when passing in undefined
       user_email: req.user.email,
     });
     if (!file) return next(new NotFoundError("File not found."));

@@ -72,7 +72,12 @@
     <% } else { %>
     <ul>
       <% folder.files.forEach(file => { %>
-      <li><a href="/file/<%= file.id %>"><%= file.name %></a></li>
+      <li>
+        <form action="/file" method="post">
+          <input type="hidden" name="file_id" value="<%= file.id %>">
+          <button type="submit"><%= file.name %></button>
+        </form>
+      </li>
       <% }) %>
     </ul>
     <% } %>

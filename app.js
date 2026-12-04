@@ -37,9 +37,9 @@ import {
   unauthorized_handler,
 } from "./controllers/error_controller.js";
 import {
-  get__file,
   get__file_download,
   get__file_download_share,
+  post__file,
   post__file_upload,
 } from "./controllers/files_controller.js";
 import {
@@ -101,8 +101,8 @@ app
   .post(post__folder_new_share);
 app.route("/folders/share/:folder_share_id").get(get__folder_share);
 
+app.route("/file").post(post__file);
 app.route("/file/upload").post(post__file_upload);
-app.route("/file/:file_id").get(get__file);
 app.route("/file/download/:file_id").get(get__file_download);
 app.route("/file/download/share/:file_id").get(get__file_download_share);
 
