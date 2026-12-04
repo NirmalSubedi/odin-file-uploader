@@ -28,6 +28,7 @@ import {
   server_error_handler,
   unauthorized_handler,
 } from "./controllers/error_controller.js";
+import { setup_express_session } from "./controllers/global_controller.js";
 import {
   check_folder_share,
   check_signin,
@@ -89,21 +90,7 @@ const check_auth = (config) => (req, res, next) => {
 
 app.set("view engine", "ejs");
 
-app.use(
-  express_session({
-    cookie: {
-      maxAge: SESSION_COOKIE_MAX_AGE,
-    },
-    secret: SESSION_SECRET,
-    resave: false,
-    saveUninitialized: false,
-    store: new PrismaSessionStore(prisma, {
-      checkPeriod: SESSION_PRUNE_INTERVAL,
-      dbRecordIdIsSessionId: true,
-      sessionModelName: "user_sessions",
-    }),
-  }),
-);
+app.use(setup_express_session(app));
 app.use(passport.session());
 app.use(express.urlencoded({ extended: true }));
 
