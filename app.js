@@ -97,7 +97,7 @@ app
 app.route("/file/upload").post(post__file_upload);
 
 app
-  .route("/folders/share/:folder_id")
+  .route("/folders/new/share/:folder_id")
   .get(get__folder_new_share)
   .post(post__folder_new_share);
 

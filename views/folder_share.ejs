@@ -8,7 +8,7 @@
   </head>
   <body>
     <%- include('partials/nav') %>
-    <form action="/folders/share/<%= folder.id %>" method="post">
+    <form action="/folders/new/share/<%= folder.id %>" method="post">
       <h1>Share folder: <%= folder.name %></h1>
       <p>Field with (*) is required.</p>
       <%- include('partials/errors') %>
