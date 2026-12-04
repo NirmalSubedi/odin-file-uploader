@@ -43,13 +43,13 @@ import {
 } from "./controllers/files_controller.js";
 import {
   get__folder,
+  get__folder_new_share,
   get__folder_update,
   get__folders,
-  get__new_folder_share,
   post__folder_delete,
   post__folder_insert,
+  post__folder_new_share,
   post__folder_update,
-  post__new_folder_share,
 } from "./controllers/folders_controller.js";
 import { setup_express_session } from "./controllers/global_controller.js";
 import {
@@ -98,8 +98,8 @@ app.route("/file/upload").post(post__file_upload);
 
 app
   .route("/folders/share/:folder_id")
-  .get(get__new_folder_share)
-  .post(post__new_folder_share);
+  .get(get__folder_new_share)
+  .post(post__folder_new_share);
 
 app.route("/file/:file_id").get(get__file);
 

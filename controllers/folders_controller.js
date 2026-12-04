@@ -123,7 +123,7 @@ export const post__folder_delete = [
   },
 ];
 
-export const get__new_folder_share = [
+export const get__folder_new_share = [
   check_auth(),
   async (req, res, next) => {
     const { folder_id } = req.params;
@@ -140,7 +140,7 @@ export const get__new_folder_share = [
   },
 ];
 
-export const post__new_folder_share = [
+export const post__folder_new_share = [
   check_auth(),
   check_folder_share,
   correct_values_for("folder_share"),
