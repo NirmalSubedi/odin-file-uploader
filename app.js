@@ -1,25 +1,7 @@
-import { PrismaSessionStore } from "@quixo3/prisma-session-store";
-import bcrypt from "bcrypt";
-import { v2 as cloudinary } from "cloudinary";
 import express from "express";
-import express_session from "express-session";
-import { body, matchedData, validationResult } from "express-validator";
-import multer, { memoryStorage } from "multer";
 import passport from "passport";
-import { Strategy as LocalsStrategy } from "passport-local";
+import { PORT } from "./config.js";
 import {
-  CLOUDINARY_API_KEY,
-  CLOUDINARY_API_SECRET,
-  CLOUDINARY_CLOUD_NAME,
-  FILE_SIZE_MAX_LIMIT,
-  PORT,
-  SALT_LENGTH,
-  SESSION_COOKIE_MAX_AGE,
-  SESSION_PRUNE_INTERVAL,
-  SESSION_SECRET,
-} from "./config.js";
-import {
-  check_auth,
   get__signin,
   get__signout,
   get__signup,
@@ -28,7 +10,6 @@ import {
 } from "./controllers/auth_controller.js";
 import {
   bad_request_handler,
-  correct_values_for,
   forbidden_handler,
   missing_resource_response,
   multer_handler,
@@ -58,16 +39,6 @@ import {
   views_value_assigner,
 } from "./controllers/global_controller.js";
 import { get__index } from "./controllers/index_controller.js";
-import {
-  check_folder_new_share,
-  check_signin,
-  check_signup,
-} from "./controllers/validate_controller.js";
-import { prisma } from "./db/prisma.js";
-import * as db from "./db/queries.js";
-import { ForbiddenError } from "./errors/ForbiddenError.js";
-import { NotFoundError } from "./errors/NotFoundError.js";
-import { UnauthorizedError } from "./errors/UnauthorizedError.js";
 
 const app = express();
 app.set("view engine", "ejs");

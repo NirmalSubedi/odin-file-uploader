@@ -1,5 +1,5 @@
 import bcrypt from "bcrypt";
-import { body, matchedData, validationResult } from "express-validator";
+import { matchedData } from "express-validator";
 import passport from "passport";
 import { Strategy as LocalsStrategy } from "passport-local";
 import * as db from "../db/queries.js";
