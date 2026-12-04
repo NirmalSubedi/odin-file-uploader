@@ -36,7 +36,10 @@ import {
   server_error_handler,
   unauthorized_handler,
 } from "./controllers/error_controller.js";
-import { post__file_upload } from "./controllers/files_controller.js";
+import {
+  get__file,
+  post__file_upload,
+} from "./controllers/files_controller.js";
 import {
   get__folder,
   get__folder_update,
@@ -133,15 +136,7 @@ app
     }
   });
 
-app.route("/files/:file_id").get(check_auth(), async (req, res, next) => {
-  const file = await db.select_file({
-    file_id: req.params.file_id,
-    user_email: req.user.email,
-  });
-  if (!file) return next(new NotFoundError("File not found."));
-  res.locals.file = file;
-  res.render("file");
-});
+app.route("/files/:file_id").get(get__file);
 
 app.route("/download/:file_id").get(check_auth(), async (req, res, next) => {
   const file = await db.select_file({
