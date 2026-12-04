@@ -136,6 +136,7 @@ export const get__folder_new_share = [
         new ForbiddenError("You do not have access to share this folder."),
       );
 
+    res.locals.folder = folder;
     res.render("folder_share");
   },
 ];
