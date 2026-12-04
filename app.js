@@ -18,7 +18,14 @@ import {
   SESSION_PRUNE_INTERVAL,
   SESSION_SECRET,
 } from "./config.js";
-import { check_auth } from "./controllers/auth_controller.js";
+import {
+  check_auth,
+  get__signin,
+  get__signout,
+  get__signup,
+  post__signin,
+  post__signup,
+} from "./controllers/auth_controller.js";
 import {
   bad_request_handler,
   correct_values_for,
@@ -59,76 +66,9 @@ app.route("/").get((req, res) => {
   res.render("home");
 });
 
-app
-  .route("/signup")
-  .get((req, res) => {
-    res.render("signup");
-  })
-  .post(
-    check_signup,
-    body("email").custom(async (_, { req }) => {
-      const errors = validationResult(req);
-      if (!errors.isEmpty()) return true;
-      try {
-        const new_user = matchedData(req);
-        new_user.password = await bcrypt.hash(new_user.password, SALT_LENGTH);
-        req.user = await db.insert_user(new_user);
-      } catch (error) {
-        if (
-          error.message.includes(
-            "Unique constraint failed on the constraint: `users_pkey`",
-          )
-        ) {
-          error.message = "Email is already in use.";
-        }
-        throw error;
-      }
-      return true;
-    }),
-    correct_values_for("signup"),
-    async (req, res, next) => {
-      try {
-        req.login(req.user, (error) => {
-          if (error) return next(error);
-          res.redirect("/folders");
-        });
-      } catch (error) {
-        next(error);
-      }
-    },
-  );
-
-app
-  .route("/signin")
-  .get((req, res) => {
-    if (req.session?.locals_values) {
-      res.locals.values = req.session.locals_values;
-      delete req.session.locals_values;
-    }
-    res.render("signin");
-    if (req.session?.auth_fail_info) delete req.session.auth_fail_info;
-  })
-  .post(check_signin, correct_values_for("signin"), (req, res, next) => {
-    passport.authenticate("local", (error, user, info) => {
-      if (error) return next(error);
-      if (!user) {
-        if (info) req.session.auth_fail_info = info;
-        req.session.locals_values = matchedData(req, { onlyValidData: false });
-        return res.redirect("/signin");
-      }
-      req.login(user, (error) => {
-        if (error) return next(error);
-        res.redirect("/folders");
-      });
-    })(req, res, next);
-  });
-
-app.route("/signout").get((req, res, next) => {
-  req.logout((error) => {
-    if (error) return next(error);
-    res.redirect("/");
-  });
-});
+app.route("/signup").get(get__signup).post(post__signup);
+app.route("/signin").get(get__signin).post(post__signin);
+app.route("/signout").get(get__signout);
 
 app.route("/folders").get(check_auth(), async (req, res) => {
   const { email } = req.user;
