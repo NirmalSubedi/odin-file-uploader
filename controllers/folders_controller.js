@@ -172,3 +172,16 @@ export const post__folder_new_share = [
     }
   },
 ];
+
+export const get__folder_share = [
+  async (req, res, next) => {
+    const { folder_share_id } = req.params;
+    const folder = await db.select_folder_share({ folder_share_id });
+
+    if (!folder) return next(new NotFoundError("Folder not found."));
+
+    res.locals.folder = folder;
+    res.locals.page.is_shared = true;
+    res.render("folder");
+  },
+];

@@ -44,6 +44,7 @@ import {
 import {
   get__folder,
   get__folder_new_share,
+  get__folder_share,
   get__folder_update,
   get__folders,
   post__folder_delete,
@@ -93,13 +94,12 @@ app
   .route("/folders/update/:folder_id")
   .get(get__folder_update)
   .post(post__folder_update);
-
-app.route("/file/upload").post(post__file_upload);
-
 app
   .route("/folders/new/share/:folder_id")
   .get(get__folder_new_share)
   .post(post__folder_new_share);
+
+app.route("/file/upload").post(post__file_upload);
 
 app.route("/file/:file_id").get(get__file);
 
@@ -113,16 +113,7 @@ app.route("/download/share/:file_id").get(async (req, res, next) => {
   res.send(file.url);
 });
 
-app.route("/share/:folder_share_id").get(async (req, res, next) => {
-  const { folder_share_id } = req.params;
-  const folder = await db.select_folder_share({ folder_share_id });
-
-  if (!folder) return next(new NotFoundError("Folder not found."));
-
-  res.locals.folder = folder;
-  res.locals.page.is_shared = true;
-  res.render("folder");
-});
+app.route("/share/:folder_share_id").get(get__folder_share);
 
 app.use(missing_resource_response);
 
