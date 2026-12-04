@@ -113,7 +113,7 @@ app.route("/download/share/:file_id").get(async (req, res, next) => {
   res.send(file.url);
 });
 
-app.route("/share/:folder_share_id").get(get__folder_share);
+app.route("/folders/share/:folder_share_id").get(get__folder_share);
 
 app.use(missing_resource_response);
 

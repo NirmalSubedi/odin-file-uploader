@@ -84,9 +84,9 @@
     <p>Share<%=folder.shares.length>1?'s':''%>:</p>
     <ul>
       <% folder.shares.forEach(share => { %>
-      <li><a href="/share/<%= share.id %>">Expires at: <time datetime="<%= share.expires_at %>"><%= share.expires_at.toUTCString() %></time></a></li>
+      <li><a href="/folders/share/<%= share.id %>">Expires at: <time datetime="<%= share.expires_at %>"><%= share.expires_at.toUTCString() %></time></a></li>
       <% }) %>
-    </ul>      
+    </ul>
     <% } %>
   </body>
 </html>
