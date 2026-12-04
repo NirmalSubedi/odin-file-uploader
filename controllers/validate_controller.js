@@ -1,4 +1,5 @@
-import { body } from "express-validator";
+import bcrypt from "bcrypt";
+import { body, matchedData, validationResult } from "express-validator";
 import {
   EMAIL_MAX_LENGTH,
   PASSWORD_MAX_LENGTH,
@@ -8,6 +9,7 @@ import {
   PASSWORD_MIN_SYMBOLS,
   PASSWORD_MIN_UPPER_CASE,
 } from "../config.js";
+import * as db from "../db/queries.js";
 
 const empty_error = "must be filled.";
 
@@ -53,6 +55,28 @@ export const check_signup = [
     )
     .withMessage("Confirm password must match password."),
 ];
+
+export const check_signup_email_collision = body("email").custom(
+  async (_, { req }) => {
+    const errors = validationResult(req);
+    if (!errors.isEmpty()) return true;
+    try {
+      const new_user = matchedData(req);
+      new_user.password = await bcrypt.hash(new_user.password, SALT_LENGTH);
+      req.user = await db.insert_user(new_user);
+    } catch (error) {
+      if (
+        error.message.includes(
+          "Unique constraint failed on the constraint: `users_pkey`",
+        )
+      ) {
+        error.message = "Email is already in use.";
+      }
+      throw error;
+    }
+    return true;
+  },
+);
 
 export const check_signin = [
   get_email_field_chain(),
