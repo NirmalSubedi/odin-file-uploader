@@ -80,7 +80,11 @@ export const post__file_upload = [
           "An operation failed because it depends on one or more records that were required but not found. No 'folders' record was found for a nested update on one-to-many relation 'foldersTousers'.",
         )
       ) {
-        return next(new NotFoundError("Folder not found."));
+        return next(
+          new NotFoundError(
+            "Folder you are uploading into could not be found.",
+          ),
+        );
       }
       next(error);
     }
@@ -94,7 +98,10 @@ export const get__file = [
       file_id: req.params.file_id,
       user_email: req.user.email,
     });
-    if (!file) return next(new NotFoundError("File not found."));
+    if (!file)
+      return next(
+        new NotFoundError("The file you are looking for could not be found."),
+      );
     res.locals.file = file;
     res.render("file");
   },
@@ -107,7 +114,12 @@ export const post__file_download = [
       file_id: req.body.file_id,
       user_email: req.user.email,
     });
-    if (!file) return next(new NotFoundError("File not found."));
+    if (!file)
+      return next(
+        new NotFoundError(
+          "The file you are trying to download could not be found.",
+        ),
+      );
 
     res.setHeader("content-disposition", `attachment; filename=${file.name}`);
     res.send(file.url);
@@ -117,7 +129,12 @@ export const post__file_download = [
 export const post__file_download_share = [
   async (req, res, next) => {
     const file = await db.select_file({ file_id: req.body.file_id });
-    if (!file) return next(new NotFoundError("File not found."));
+    if (!file)
+      return next(
+        new NotFoundError(
+          "The shared file you are trying to download could not be found.",
+        ),
+      );
 
     res.setHeader("content-disposition", `attachment; filename=${file.name}`);
     res.send(file.url);
