@@ -53,11 +53,25 @@
 
     <% if (folder.files?.length > 0) { %>
     <p>File<%=folder.files.length>1?'s':''%>:</p>
+    <% if (page.is_shared) { %>
+    <% console.log(folder.files) %>
+    <ul>
+      <% folder.files.forEach(file => { %>
+      <li>
+        <%= file.name %> | <%= file.size %>
+        <form action="/download/<%= file.id %>" method="get">
+          <button type="submit">Download file</button>
+        </form>
+      </li>
+      <% }) %>
+    </ul>
+    <% } else { %>
     <ul>
       <% folder.files.forEach(file => { %>
       <li><a href="/files/<%= file.id %>"><%= file.name %></a></li>
       <% }) %>
     </ul>
+    <% } %>
     <% } else { %>
     <p>No files have been uploaded.</p>
     <% } %>
