@@ -33,6 +33,8 @@ export const express_session_setup = (app) => {
 export const views_value_assigner = (req, res, next) => {
   res.locals.user = req.user;
   res.locals.session = req.session;
-  res.locals.page = {};
+  res.locals.page = {
+    req_url: req.originalUrl,
+  };
   next();
 };
