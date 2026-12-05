@@ -85,7 +85,7 @@
     <% } %>
 
     <% if (folder.shares?.length > 0 && !page.is_shared) { %>
-    <p>Folder share<%=folder.shares.length>1?'s':''%>:</p>
+    <p>The following folder share<%=folder.shares.length>1?'s':''%> can be shared with others:</p>
     <ul>
       <% folder.shares.forEach(share => { %>
       <li><a href="/folders/share/<%= share.id %>">Expires at: <time datetime="<%= share.expires_at %>"><%= share.expires_at.toUTCString() %></time></a></li>
