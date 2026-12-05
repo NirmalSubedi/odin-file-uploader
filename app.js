@@ -36,6 +36,7 @@ import {
 } from "./controllers/folders_controller.js";
 import {
   express_session_setup,
+  request_logger,
   views_value_assigner,
 } from "./controllers/global_controller.js";
 import { get__index } from "./controllers/index_controller.js";
@@ -43,10 +44,11 @@ import { get__index } from "./controllers/index_controller.js";
 const app = express();
 app.set("view engine", "ejs");
 
-app.use(express_session_setup(app));
-app.use(passport.session());
 app.use(express.urlencoded({ extended: true }));
+app.use(express_session_setup(app));
 app.use(views_value_assigner);
+app.use(passport.session());
+app.use(request_logger);
 
 app.route("/").get(get__index);
 
