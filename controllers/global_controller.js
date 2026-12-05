@@ -38,3 +38,19 @@ export const views_value_assigner = (req, res, next) => {
   };
   next();
 };
+
+export const request_logger = (req, res, next) => {
+  const request_start_time = performance.now();
+  const time_of_request = new Date().toISOString();
+
+  res.once("close", () => {
+    const response_duration =
+      (performance.now() - request_start_time).toFixed(4) + "ms";
+
+    console.log(
+      `${time_of_request} - ${req.method} ${req.originalUrl} ${res.statusCode} - ${response_duration}`,
+    );
+  });
+
+  next();
+};
