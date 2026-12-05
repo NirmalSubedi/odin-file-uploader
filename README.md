@@ -2,6 +2,8 @@
 
 Upload files and/or share them.
 
+[View app!](https://odin-file-uploader-js9g.onrender.com/)
+
 ## Environment variables
 
 Refer to [.env.sample](./env.sample) for all variables. Additionally, see top of [config.js](./config.js#L3) for expected file rename.
