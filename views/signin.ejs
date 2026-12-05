@@ -12,14 +12,16 @@
   </head>
   <body>
     <%- include('partials/nav') %>
-    <form action="/signin" method="post">
-      <h1>Sign in</h1>
-      <p>All fields with (*) are required.</p>
-      <%- include('partials/errors') %>
-      <%- include('partials/input', {label:'Email', name: 'email', type:'email', autofocus: !page.has_error, required: true}) %>
-      <%- include('partials/input', {label:'Password', name: 'password', type:'password', required: true}) %>
-      <button type="submit">Sign in</button>
-    </form>
-    <p>New to file uploader? <a href="/signup">Sign up</a> to start uploading.</p>
+    <main>
+      <form action="/signin" method="post">
+        <h1>Sign in</h1>
+        <p>All fields with (*) are required.</p>
+        <%- include('partials/errors') %>
+        <%- include('partials/input', {label:'Email', name: 'email', type:'email', autofocus: !page.has_error, required: true}) %>
+        <%- include('partials/input', {label:'Password', name: 'password', type:'password', required: true}) %>
+        <button type="submit">Sign in</button>
+      </form>
+      <p>New to file uploader? <a href="/signup">Sign up</a> to start uploading.</p>
+    </main>
   </body>
 </html>
