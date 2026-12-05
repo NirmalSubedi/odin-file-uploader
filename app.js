@@ -77,11 +77,11 @@ app.route("/files/download/share").post(post__file_download_share);
 
 app.use(missing_resource_response);
 
+app.use(multer_handler);
+app.use(forbidden_handler);
 app.use(not_found_handler);
 app.use(bad_request_handler);
-app.use(multer_handler);
 app.use(unauthorized_handler);
-app.use(forbidden_handler);
 app.use(server_error_handler);
 
 app.listen(PORT, (error) => {
