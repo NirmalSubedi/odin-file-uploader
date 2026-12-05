@@ -2,6 +2,7 @@
   "scripts": {
     "dev": "node --watch-path=. --watch-preserve-output app.js",
     "db:init": "prisma migrate dev",
+    "db:gen": "prisma generate",
     "app": "node app.js"
   },
   "type": "module",
