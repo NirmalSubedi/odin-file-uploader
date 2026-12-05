@@ -58,7 +58,7 @@
     <% } %>
 
     <% if (folder.files?.length > 0) { %>
-    <p>File<%=folder.files.length>1?'s':''%>:</p>
+    <h2>Uploaded file<%=folder.files.length>1?'s':''%>:</h2>
     <% if (page.is_shared) { %>
     <ul>
       <% folder.files.forEach(file => { %>
@@ -85,7 +85,7 @@
     <% } %>
 
     <% if (folder.shares?.length > 0 && !page.is_shared) { %>
-    <p>The following folder share<%=folder.shares.length>1?'s':''%> can be shared with others:</p>
+    <h3>The following folder share<%=folder.shares.length>1?'s':''%> can be shared with others:</h3>
     <ul>
       <% folder.shares.forEach(share => { %>
       <li><a href="/folders/share/<%= share.id %>">Expires at: <time datetime="<%= share.expires_at %>"><%= share.expires_at.toUTCString() %></time></a></li>
