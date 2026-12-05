@@ -90,7 +90,7 @@ export const post__signin = [
     passport.authenticate("local", (error, user, info) => {
       if (error) return next(error);
       if (!user) {
-        if (info) req.session.auth_fail_info = info;
+        req.session.auth_fail_info = info;
         req.session.locals_values = matchedData(req, { onlyValidData: false });
         return res.redirect("/signin");
       }
