@@ -46,8 +46,8 @@ app.set("view engine", "ejs");
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express_session_setup(app));
-app.use(views_value_assigner);
 app.use(passport.session());
+app.use(views_value_assigner);
 app.use(request_logger);
 
 app.route("/").get(get__index);
